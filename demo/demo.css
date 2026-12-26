@@ -51,6 +51,31 @@
   padding: 0.25rem 0;
 }
 
+/* La pantalla que reemplaza al ingreso (demo/ingresar.html). */
+.demo-ingresar {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.demo-ingresar ul {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-ingresar li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid currentColor;
+}
+
+.demo-ingresar li a {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 /* El menú de Administración está fijo a la pantalla y, con el cartel arriba, taparía la marca:
    acá cuelga de la barra superior, que baja y sube con la página. */
 @media (min-width: 56em) {

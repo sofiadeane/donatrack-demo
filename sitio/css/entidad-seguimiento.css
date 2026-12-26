@@ -1,0 +1,67 @@
+/* Entregas de la organización (arquetipo A10 de la guía, 50-pantallas.html, #entregas) y la entrega
+   con problema (A11, #entrega-problema), que usa esta misma hoja. Las piezas son del catálogo
+   (tarjeta, sello, lista, lista en filas, frutos, listado, paginador, migas, aviso, datos y la raíz
+   de la huerta); esta hoja solo dice dónde va cada una: sin colores, fuentes ni filetes. */
+@import url("privado.css");
+/* sellos.css: los pictogramas (.iconos) no ocupan lugar, como en las demás de la organización. */
+@import url("sellos.css");
+
+/* La lámina "Para confirmar": el relleno de la tarjeta, como la de la puerta del inicio. */
+.tarjeta[data-papel="protagonista"] {
+  --espacio-relleno: var(--espacio-4);
+}
+
+/* Por llegar y las confirmadas: una tarjeta o una etiqueta por entrega, de a dos cuando entran
+   (la guía: grilla de 2). */
+[aria-labelledby="llegar-titulo"] > .lista,
+[aria-labelledby="confirmadas-titulo"] > .lista {
+  --medida-columna: 19rem;
+
+  gap: var(--espacio-3);
+}
+
+[aria-labelledby="llegar-titulo"] .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+
+  height: 100%;
+}
+
+/* La confirmada sin foto va en una tarjeta: con su relleno, el texto no queda pegado al borde. */
+[aria-labelledby="confirmadas-titulo"] .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* El enlace suelto de una tarjeta o de una etiqueta ("Ver el detalle", "Para tu necesidad de…",
+   "Ver tu necesidad", "Ver lo que quedó asentado"): el color y el subrayado son los de la base;
+   acá, solo su lugar para el dedo. */
+.tarjeta > a:not(.boton),
+[aria-labelledby="confirmadas-titulo"] li > a {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* La entrega con problema: lo que pasó y lo que sigue a la izquierda, la raíz a la derecha, cuando
+   entran (la guía parte en dos columnas). */
+.grilla:has(> section > .huerta-raiz-pasos) {
+  --medida-grilla: 22rem;
+
+  align-items: start;
+}
+
+/* Su necesidad y la foto que falta: el relleno de la tarjeta. */
+.grilla:has(> section > .huerta-raiz-pasos) .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* Al llegar a una entrega por su ancla (#entrega-…), no queda pegada a la barra fija. */
+[id^="entrega-"] {
+  scroll-margin-top: calc(var(--medida-cabecera-fija) + var(--espacio-4));
+}
+
+@media (min-width: 37.5em) {
+  .tarjeta[data-papel="protagonista"] {
+    --espacio-relleno: var(--espacio-5);
+  }
+}

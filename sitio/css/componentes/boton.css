@@ -1,0 +1,146 @@
+/* Bloque botón (D33, B2-01; guía "Huerta y galpón", C1-11): el botón y el enlace con forma de botón
+   (`<button class="boton">`, `<a class="boton">`). Se carga en la capa `bloques` desde app.css. Las
+   variantes van por atributo, después de la base y en el mismo bloque: `data-tono` ("principal",
+   "secundario", "quitar"), `data-tamano` ("chico"), `data-forma` ("foto") y `data-zona` ("suelo",
+   "suelo-hondo"). Los estados: deshabilitado (`disabled` o `aria-disabled="true"`) y cargando
+   (`aria-busy="true"`). Catálogo: docs/interfaz/componentes.md. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-1);
+  min-width: var(--medida-toque-minimo);
+  min-height: var(--medida-toque-minimo);
+  padding: 0 var(--espacio-4);
+  /* Sin tono o secundario: claro, con el borde de tinta (guía, 72-114). */
+  border: var(--borde-tinta);
+  border-radius: var(--radio-boton);
+  background: var(--color-accion-secundaria);
+  color: var(--color-texto-sobre-secundaria);
+  font: 700 var(--tamano-base) / 1.2 var(--fuente-texto);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--movimiento-duracion-corta) var(--movimiento-curva-salida);
+}
+
+.boton:hover,
+.boton:active {
+  background: var(--color-accion-secundaria-activa);
+  text-decoration: none;
+}
+
+/* Al apretar, baja un poco, como un sello. */
+.boton:active {
+  translate: 0 2px;
+}
+
+.boton[hidden] {
+  display: none;
+}
+
+/* El principal, lleno de verde. */
+.boton[data-tono="principal"] {
+  border-color: var(--color-accion-primaria);
+  background: var(--color-accion-primaria);
+  color: var(--color-texto-sobre-accion);
+}
+
+.boton[data-tono="principal"]:is(:hover, :active) {
+  border-color: var(--color-accion-primaria-activa);
+  background: var(--color-accion-primaria-activa);
+}
+
+/* Quitar o dar de baja: el borde y la letra en el color del problema. */
+.boton[data-tono="quitar"] {
+  border-color: var(--color-error-borde);
+  color: var(--color-error-texto);
+}
+
+.boton[data-tono="quitar"]:is(:hover, :active) {
+  background: var(--color-error-fondo);
+}
+
+/* Chico: más angosto y con la letra densa, para acciones dentro de una lista; conserva los 48 px de
+   alto para el dedo. Con el tono principal es el botón lleno, solo más angosto. */
+.boton[data-tamano="chico"] {
+  padding-inline: var(--espacio-3);
+  font-size: var(--tamano-denso);
+}
+
+.boton[data-tamano="chico"]:not([data-tono="principal"]) {
+  justify-self: start;
+}
+
+.boton[data-tamano="chico"] svg {
+  width: 1.125rem;
+  height: auto;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+}
+
+/* Con la foto adentro (la de una entrega, B3-01): la miniatura arriba y la leyenda debajo, a la
+   izquierda. Va con el tamaño chico. */
+.boton[data-tamano="chico"][data-forma="foto"] {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-0);
+  padding: var(--espacio-0) var(--espacio-0) var(--espacio-1);
+  font-size: var(--tamano-micro);
+  text-align: left;
+}
+
+/* Sobre la tierra (B3-01): `data-zona="suelo"` en el plano de la tierra y `"suelo-hondo"` en el de la
+   tierra honda. El borde es paja y la letra, clara; el fondo, liso, del color de su plano, tapa la
+   textura. La acción principal, llena de paja. */
+.boton:is([data-zona="suelo"], [data-zona="suelo-hondo"]):not([data-tono="principal"]) {
+  border-color: var(--color-raiz);
+  background: var(--color-suelo);
+  color: var(--color-texto-suelo);
+}
+
+.boton[data-zona="suelo-hondo"]:not([data-tono="principal"]) {
+  background: var(--color-tinta);
+}
+
+.boton[data-zona="suelo"][data-tono="principal"] {
+  border-color: var(--color-raiz);
+  background: var(--color-raiz);
+  color: var(--color-tinta);
+}
+
+.boton[data-zona="suelo"][data-tono="principal"]:is(:hover, :active) {
+  border-color: var(--color-texto-suelo);
+  background: var(--color-texto-suelo);
+}
+
+/* Deshabilitado: sin borde, en el gris de lo que no se puede usar todavía. Va después de los tonos
+   y repite sus atributos para ganarles también al pasar el cursor. */
+.boton:is(:disabled, [aria-disabled="true"]),
+.boton:is([data-tono], [data-zona]):is(:disabled, [aria-disabled="true"]),
+.boton[data-tono][data-zona]:is(:disabled, [aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--color-deshabilitado-fondo);
+  color: var(--color-deshabilitado-texto);
+  cursor: not-allowed;
+  translate: none;
+}
+
+/* Cargando: el botón conserva su ancho, dice qué está haciendo y suma una ruedita que gira (la
+   animación con nombre de movimiento.css; con "reducir movimiento" queda quieta). La guía la dibuja
+   de 1 rem, con un trazo de 2,5 px. */
+.boton[aria-busy="true"] {
+  cursor: progress;
+}
+
+.boton[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  width: var(--espacio-3);
+  height: var(--espacio-3);
+  border: 2.5px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: var(--radio-pastilla);
+  animation: var(--movimiento-animacion-gira);
+}

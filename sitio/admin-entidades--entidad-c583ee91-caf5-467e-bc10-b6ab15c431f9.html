@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizaciones - DonaTrack</title>
+  <link rel="stylesheet" href="css/admin-secciones.css">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  
+  <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="htmx-config" content='{"globalViewTransitions": false, "scrollIntoViewOnBoost": false, "defaultFocusScroll": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "[45]..", "swap": true, "error": true}]}'>
+  <script src="webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="js/paneles.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
+  
+  <script src="js/deslizador.js" defer></script>
+  <script src="webjars/alpinejs__csp/3.17.5/dist/cdn.min.js"
+          defer></script>
+
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/paginas.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+
+<body class="raices-privado" hx-indicator="#indicador-carga"
+      data-armazon="galpon">
+<p id="indicador-carga" class="cargando" role="status" aria-live="polite" aria-hidden="true">Cargando…</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<aside class="demo-cartel" aria-label="Sobre esta demo">
+  <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
+  <nav aria-label="Ver la demo como">
+    <span>Ver como</span>
+    <a href="index.html">Visitante</a>
+    <a href="donante-inicio.html">Donante</a>
+    <a href="entidad-inicio.html">Organización</a>
+    <a href="admin-inicio.html">Administración</a>
+  </nav>
+  <p class="demo-aviso" role="status" hidden></p>
+</aside>
+
+<header class="armazon">
+  <a class="marca" href="publico-portada.html" aria-label="DonaTrack, ir a la portada">
+    <img src="img/logo.svg" alt="" width="18" height="24">
+    <span>Dona<em>Track</em></span>
+  </a>
+  
+  
+  
+  
+    <details class="campanita"
+         hx-trigger="campanita:abrir" hx-target="find .campanita-estado" hx-swap="innerHTML"
+         hx-sync="this:replace" hx-get="admin-notificaciones-recientes.html">
+  <summary class="armazon-avisos"
+           aria-label="Notificaciones, 7 sin leer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>
+    </svg>
+    <span class="armazon-avisos-texto">Notificaciones</span>
+    <b class="armazon-avisos-cuenta">7</b>
+  </summary>
+  <div class="campanita-panel" role="group" aria-labelledby="campanita-titulo-admin">
+    <div class="campanita-cabeza">
+      <p class="campanita-titulo" id="campanita-titulo-admin">Notificaciones</p>
+    </div>
+    <p class="campanita-cargando" role="status">Buscando las notificaciones de la administración…</p>
+    <div class="esqueleto campanita-esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="campanita-estado" aria-live="polite"></div>
+    <a class="campanita-todas" href="admin-notificaciones.html">Ver todas las notificaciones</a>
+  </div>
+</details>
+  
+  
+  <details class="navegacion-cuenta">
+  <summary class="navegacion-cuenta-foto" aria-label="Cuenta de administracion@demo.donatrack.test">
+    <img src="img/ilustraciones/planta-orejas.svg" alt="" width="48" height="48">
+  </summary>
+  <div class="navegacion-cuenta-menu">
+    <p><b>administracion@demo.donatrack.test</b><small>Administración</small></p>
+    <a href="admin-perfil.html">Mi perfil</a>
+    
+    <a href="admin-administradores.html">Administradores</a>
+    
+    
+    
+    <a href="publico-ingresar.html">Cambiar contraseña</a>
+    <form method="post" action="index.html">
+  <button class="boton" data-tono="secundario" type="submit">Cerrar sesión</button>
+</form>
+  </div>
+</details>
+  
+  <nav id="menu" class="navegacion" data-forma="cajon" aria-label="Secciones">
+    <svg class="iconos" aria-hidden="true" focusable="false"><symbol id="i-bandeja" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v5.5h-17zM3.5 13.5H9c0 1.7 1.3 3 3 3s3-1.3 3-3h5.5"/></symbol><symbol id="i-caja" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4zM3.5 8L12 12l8.5-4M12 12v9"/></symbol><symbol id="i-cuenta" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 19.5c.5-3 2.7-4.7 6-4.7s5.5 1.7 6 4.7M16 5.8a3 3 0 0 1 0 5.6M18 14.9c1.7.7 2.7 2.2 3 4.6"/></symbol><symbol id="i-camion" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-podio" viewBox="0 0 24 24"><path d="M3.5 20v-6h5.5v6M9 20V8.5h6V20M15 20v-8.5h5.5V20M2.5 20h19"/></symbol><symbol id="i-puntos" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></symbol></svg>
+    <ul role="list">
+      <li data-celular="si"><a
+          href="admin-inicio.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+      <li data-celular="si"><a
+          href="admin-donaciones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-donantes.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+      <li data-celular="no"><a
+          href="admin-entidades.html" aria-current="page"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+      <li data-celular="si"><a
+          href="admin-camiones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-ranking.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      <li class="navegacion-mas"><button type="button" popovertarget="menu-completo"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-puntos"></use></svg><span>Más</span><span
+          class="solo-lectores"> secciones</span></button></li>
+    </ul>
+    <div id="menu-completo" class="navegacion-hoja" popover role="dialog"
+         aria-labelledby="menu-completo-titulo">
+      <div class="navegacion-hoja-cabecera">
+        <p class="marca"><img src="img/logo.svg" alt="" width="18"
+           height="24"><span>Dona<em>Track</em></span></p>
+        <p id="menu-completo-titulo" class="solo-lectores">Secciones</p>
+        <button class="boton" data-tono="secundario" type="button" popovertarget="menu-completo"
+                popovertargetaction="hide">Cerrar</button>
+      </div>
+      
+      <ul role="list">
+        <li><a href="admin-inicio.html" autofocus="autofocus"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+        <li><a href="admin-donaciones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+        <li><a href="admin-donantes.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+        <li><a href="admin-entidades.html" aria-current="page"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+        <li><a href="admin-camiones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+        <li><a href="admin-ranking.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
+  
+
+  <svg class="iconos" aria-hidden="true" focusable="false">
+  <symbol id="cat-alimentos" viewBox="0 0 100 100"><path d="M26 50H74Q74 72 50 72Q26 72 26 50Z"/><path d="M22 46H78V51H22Z"/><path d="M42 40Q38 34 42 28M54 40Q50 34 54 28" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="cat-ropa" viewBox="0 0 100 100"><path d="M38 28L44 26Q50 32 56 26L62 28L76 38L70 48L64 44V74H36V44L30 48L24 38Z"/></symbol>
+  <symbol id="cat-muebles" viewBox="0 0 100 100"><path d="M36 20H64V42H59V46H68V54H66V78H60V54H40V78H34V54H32V46H41V42H36Z"/></symbol>
+  <symbol id="cat-escolares" viewBox="0 0 100 100"><g transform="translate(-6 1)"><path d="M30 76L34 60L64 30L74 40L44 70Z"/><path d="M68 26L72 22Q75 19 78 22L82 26Q85 29 82 32L78 36Z"/></g></symbol>
+  <symbol id="cat-higiene" viewBox="0 0 100 100"><path d="M36 46H64V76Q64 80 60 80H40Q36 80 36 76Z"/><path d="M44 36H56V46H44Z"/><path d="M42 24H64V31H56V36H44V31H42Z"/></symbol>
+  <symbol id="cat-juguetes" viewBox="0 0 100 100"><path d="M26 50Q26 46 30 46H70Q74 46 74 50V70Q74 74 70 74H30Q26 74 26 70Z"/><path d="M32 46V38Q32 35 35 35H43Q46 35 46 38V46ZM54 46V38Q54 35 57 35H65Q68 35 68 38V46Z"/></symbol>
+  <symbol id="cat-blanqueria" viewBox="0 0 100 100"><path d="M28 30H70Q76 30 76 36Q76 42 70 42H28Z"/><path d="M26 46H74V58H26Z"/><path d="M22 62H78V74H22Z"/></symbol>
+  <symbol id="cat-electrodomesticos" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M28 22H72V78H28ZM34 28H46V34H34ZM36 56a14 14 0 1 0 28 0a14 14 0 1 0-28 0Z"/></symbol>
+  <symbol id="cat-generico" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M28 44H72V76H28ZM42 52H58V57H42Z"/><path d="M24 30H76V40H24Z"/></symbol>
+</svg>
+  <div class="pila" data-espacio="4" data-pantalla="entidades">
+    <header class="racimo" data-alinea="entre arriba">
+      <div class="pila" data-espacio="0">
+        <h1>Organizaciones</h1>
+        <p class="texto-chico" data-tono="suave">Elegí una para ver su ficha. Al 26 de diciembre de 2026, 18:22.</p>
+      </div>
+      <div class="racimo" data-espacio="1">
+        <a class="boton" data-tono="principal" data-tamano="chico" href="admin-entidades-registrar.html">Registrar organización</a>
+      </div>
+    </header>
+
+    
+    
+
+    
+
+    <section class="pila" data-espacio="3" aria-labelledby="lista-titulo">
+      
+      <h2 id="lista-titulo" class="solo-lectores" tabindex="-1">Todas las organizaciones</h2>
+
+      
+
+      
+      <form class="listado" role="search" method="get" hx-boost="true"
+      action="admin-entidades.html" aria-label="Filtrar las organizaciones"
+      hx-disinherit="hx-indicator hx-select-oob">
+  <input type="hidden" name="entidad" value="c583ee91-caf5-467e-bc10-b6ab15c431f9">
+
+  <div class="campo listado-buscar">
+    <label for="organizaciones-buscar">Buscar por nombre</label>
+    <div class="listado-buscar-fila">
+      <input id="organizaciones-buscar" name="buscar"
+             type="search" autocomplete="off" maxlength="100" value=""
+             placeholder="Por ejemplo: comedor">
+      <button class="boton" data-tono="principal" type="submit">Buscar</button>
+    </div>
+    
+  </div>
+
+  <div class="listado-linea" role="group" aria-label="Filtros">
+    
+  <button class="listado-pastilla" type="button" popovertarget="organizaciones-menu-estado">Estado<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="organizaciones-menu-estado">
+    <fieldset class="listado-opciones">
+  <legend>Estado</legend>
+  <label class="listado-opcion"><input type="radio" name="estado" value="" checked="checked"><span>Todos los estados · 12</span></label><label class="listado-opcion"><input type="radio" name="estado" value="activas"><span>Activas · 10</span></label><label class="listado-opcion"><input type="radio" name="estado" value="pendientes"><span>Pendientes · 1</span></label><label class="listado-opcion"><input type="radio" name="estado" value="inactivas"><span>Inactivas · 1</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+  <button class="listado-pastilla" type="button" popovertarget="organizaciones-menu-pedido">Necesidades<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="organizaciones-menu-pedido">
+    <fieldset class="listado-opciones">
+  <legend>Necesidades</legend>
+  <label class="listado-opcion"><input type="radio" name="pedido" value="" checked="checked"><span>Con y sin necesidades</span></label><label class="listado-opcion"><input type="radio" name="pedido" value="con"><span>Con necesidades vigentes</span></label><label class="listado-opcion"><input type="radio" name="pedido" value="sin"><span>Sin necesidades vigentes</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+
+    
+
+    <button class="listado-pastilla" type="button" popovertarget="organizaciones-panel"><svg class="icono"
+        viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle
+        cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Más filtros</button>
+
+    
+  </div>
+
+  <dialog class="listado-panel" popover id="organizaciones-panel"
+          aria-labelledby="organizaciones-panel-titulo">
+    <div class="listado-panel-cabeza">
+      <span class="listado-manija" aria-hidden="true"></span>
+      <h2 class="listado-panel-titulo" id="organizaciones-panel-titulo">Más filtros</h2>
+      <button class="listado-cerrar" type="button" popovertarget="organizaciones-panel"
+              popovertargetaction="hide" aria-label="Cerrar"><svg class="icono"
+          viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    
+    <div class="listado-panel-cuerpo">
+      <div class="listado-tarjeta">
+        
+
+        
+
+        <details class="listado-seccion" open="open">
+  <summary><span>Tipo</span><span class="listado-valor">Todos los tipos</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Tipo</legend>
+  <label class="listado-opcion"><input type="radio" name="tipo" value="" checked="checked"><span>Todos los tipos</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Comedor"><span>Comedores</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Merendero"><span>Merenderos</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Escuela"><span>Escuelas</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Hogar"><span>Hogares</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Club"><span>Clubes</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Biblioteca"><span>Bibliotecas</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="Centro comunitario"><span>Centros comunitarios</span></label>
+  
+</fieldset>
+</details>
+      </div>
+
+      
+    </div>
+
+    <div class="listado-panel-pie">
+      
+      <button class="boton" data-tono="secundario" type="button"
+              aria-disabled="true">Limpiar</button>
+      <button class="boton" data-tono="principal" type="submit">Ver resultados</button>
+    </div>
+  </dialog>
+
+  
+</form>
+
+      
+      
+
+      
+
+      <ul class="maestro" role="list">
+        <li id="entidad-2d0c0171-5b9e-47e1-b02b-87418b79f3e1">
+          
+          <a href="admin-entidades--entidad-2d0c0171-5b9e-47e1-b02b-87418b79f3e1.html#entidad-2d0c0171-5b9e-47e1-b02b-87418b79f3e1" hx-get="admin-entidades--entidad-2d0c0171-5b9e-47e1-b02b-87418b79f3e1.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-generico"/></svg>
+            <span><b>Hogar de Tránsito La Esperanza</b>
+              
+              <small>Hogar para mujeres y niños · pidió sumarse</small>
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="pendiente">Pendiente</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-9f3ecabe-291d-42a0-9dba-e151f30d966f">
+          
+          <a href="admin-entidades--entidad-9f3ecabe-291d-42a0-9dba-e151f30d966f.html#entidad-9f3ecabe-291d-42a0-9dba-e151f30d966f" hx-get="admin-entidades--entidad-9f3ecabe-291d-42a0-9dba-e151f30d966f.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-blanqueria"/></svg>
+            <span><b>Biblioteca Popular Berazategui</b>
+              <small>Biblioteca popular · 4 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-db7d0bcc-8dcd-42ba-9cf1-f2c7e17ff461">
+          
+          <a href="admin-entidades--entidad-db7d0bcc-8dcd-42ba-9cf1-f2c7e17ff461.html#entidad-db7d0bcc-8dcd-42ba-9cf1-f2c7e17ff461" hx-get="admin-entidades--entidad-db7d0bcc-8dcd-42ba-9cf1-f2c7e17ff461.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-blanqueria"/></svg>
+            <span><b>Centro Comunitario Villa Crespo</b>
+              <small>Centro comunitario · 3 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-cef494b8-de28-44c1-bba4-e853183481db">
+          
+          <a href="admin-entidades--entidad-cef494b8-de28-44c1-bba4-e853183481db.html#entidad-cef494b8-de28-44c1-bba4-e853183481db" hx-get="admin-entidades--entidad-cef494b8-de28-44c1-bba4-e853183481db.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-ropa"/></svg>
+            <span><b>Club Social y Deportivo Caseros</b>
+              <small>Club de barrio · 4 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-e619395c-7d73-4c6f-8469-e1254627ec77">
+          
+          <a href="admin-entidades--entidad-e619395c-7d73-4c6f-8469-e1254627ec77.html#entidad-e619395c-7d73-4c6f-8469-e1254627ec77" hx-get="admin-entidades--entidad-e619395c-7d73-4c6f-8469-e1254627ec77.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-alimentos"/></svg>
+            <span><b>Comedor Los Pibes de Barracas</b>
+              <small>Comedor comunitario · 3 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-dbf2d0ab-dcfd-42d6-ba26-455e3e8e1ab6">
+          
+          <a href="admin-entidades--entidad-dbf2d0ab-dcfd-42d6-ba26-455e3e8e1ab6.html#entidad-dbf2d0ab-dcfd-42d6-ba26-455e3e8e1ab6" hx-get="admin-entidades--entidad-dbf2d0ab-dcfd-42d6-ba26-455e3e8e1ab6.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-alimentos"/></svg>
+            <span><b>Dirección de Desarrollo Social de Floresta</b>
+              <small>Asistencia social · 4 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-ac545583-e340-4896-810c-332086bb6b48">
+          
+          <a href="admin-entidades--entidad-ac545583-e340-4896-810c-332086bb6b48.html#entidad-ac545583-e340-4896-810c-332086bb6b48" hx-get="admin-entidades--entidad-ac545583-e340-4896-810c-332086bb6b48.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-escolares"/></svg>
+            <span><b>Escuela Primaria N.º 12 D.E. 11</b>
+              <small>Educación primaria · 3 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-08310517-df15-46e0-8bde-63495f27f5f7">
+          
+          <a href="admin-entidades--entidad-08310517-df15-46e0-8bde-63495f27f5f7.html#entidad-08310517-df15-46e0-8bde-63495f27f5f7" hx-get="admin-entidades--entidad-08310517-df15-46e0-8bde-63495f27f5f7.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-generico"/></svg>
+            <span><b>Fundación Horizonte Platense</b>
+              
+              
+              <small>Inclusión laboral</small></span>
+            <span class="estado" data-forma="punto"
+      data-estado="inactiva">Inactiva</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-aa08e3f1-ea46-4d48-83e0-fc237ae7ff9f">
+          
+          <a href="admin-entidades--entidad-aa08e3f1-ea46-4d48-83e0-fc237ae7ff9f.html#entidad-aa08e3f1-ea46-4d48-83e0-fc237ae7ff9f" hx-get="admin-entidades--entidad-aa08e3f1-ea46-4d48-83e0-fc237ae7ff9f.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-electrodomesticos"/></svg>
+            <span><b>Hogar de Ancianos San Roque</b>
+              <small>Hogar de adultos mayores · 3 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-c583ee91-caf5-467e-bc10-b6ab15c431f9">
+          
+          <a href="admin-entidades--entidad-c583ee91-caf5-467e-bc10-b6ab15c431f9.html#entidad-c583ee91-caf5-467e-bc10-b6ab15c431f9" hx-get="admin-entidades--entidad-c583ee91-caf5-467e-bc10-b6ab15c431f9.html" hx-push-url="true"
+             aria-current="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-electrodomesticos"/></svg>
+            <span><b>Jardín de Infantes N.º 905</b>
+              <small>Educación inicial · 4 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          <section id="ficha" class="tarjeta maestro-ficha"
+                   aria-labelledby="ficha-titulo">
+            <div data-parte="identidad">
+              <svg class="categoria-icono" data-tamano="grande" viewBox="0 0 100 100" aria-hidden="true"
+                   focusable="false"><use href="#cat-electrodomesticos"/></svg>
+              <div>
+                <h2 id="ficha-titulo">Jardín de Infantes N.º 905</h2>
+                <p>Educación inicial · Parque Avellaneda</p>
+              </div>
+              <dl>
+                
+                
+                <div><dt>Razón social:</dt> <dd>Jardín de Infantes N.º 905</dd></div>
+                <div><dt>CUIT:</dt> <dd>30900300021</dd></div>
+                <div><dt>Dirección:</dt> <dd>Av. Eva Perón 4200, Parque Avellaneda, CABA</dd></div>
+                
+              </dl>
+            </div>
+
+            <div data-parte="resumen">
+              <p><span class="estado" data-forma="punto" data-estado="recibida">Activa</span></p>
+              
+              
+              
+
+              
+              
+              
+
+              <dl data-forma="apilado">
+                <div><dt>Contacto del responsable:</dt>
+                  <dd>Ezequiel Sosa · jardin2@demo.donatrack.test</dd></div>
+              </dl>
+            </div>
+
+            <section data-parte="necesidades" aria-labelledby="ficha-necesidades">
+              <h3 id="ficha-necesidades">Necesidades vigentes · 4</h3>
+              
+              <ul data-lista="necesidades-ficha" role="list">
+                <li>
+                  <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                      href="#cat-electrodomesticos"/></svg>
+                  <span><b>Una heladera para la cocina comunitaria</b> <small>Pide 6 unidades, hasta el 9 de febrero</small></span>
+                </li>
+                <li>
+                  <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                      href="#cat-electrodomesticos"/></svg>
+                  <span><b>Estufas para el salón principal</b> <small>Pide 12 unidades, hasta el 24 de febrero</small></span>
+                </li>
+                <li>
+                  <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                      href="#cat-juguetes"/></svg>
+                  <span><b>Juguetes para el Día de las Infancias</b> <small>Pide 60 unidades, hasta el 4 de febrero</small></span>
+                </li>
+                <li>
+                  <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                      href="#cat-higiene"/></svg>
+                  <span><b>Artículos de limpieza para la sede</b> <small>Pide 72 unidades</small></span>
+                </li>
+              </ul>
+            </section>
+
+            
+
+            
+          </section>
+        </li>
+        <li id="entidad-4e748990-3f4a-4a50-a6b7-41589c10235d">
+          
+          <a href="admin-entidades--entidad-4e748990-3f4a-4a50-a6b7-41589c10235d.html#entidad-4e748990-3f4a-4a50-a6b7-41589c10235d" hx-get="admin-entidades--entidad-4e748990-3f4a-4a50-a6b7-41589c10235d.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-electrodomesticos"/></svg>
+            <span><b>Merendero Sonrisas del Sur</b>
+              <small>Merendero comunitario · 4 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+        <li id="entidad-86f18a3a-8a04-4f78-8aee-43834e060304">
+          
+          <a href="admin-entidades--entidad-86f18a3a-8a04-4f78-8aee-43834e060304.html#entidad-86f18a3a-8a04-4f78-8aee-43834e060304" hx-get="admin-entidades--entidad-86f18a3a-8a04-4f78-8aee-43834e060304.html" hx-push-url="true">
+            <svg class="categoria-icono" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use
+                href="#cat-alimentos"/></svg>
+            <span><b>Parroquia Nuestra Señora de Luján - Cáritas</b>
+              <small>Asistencia social · 3 necesidades vigentes</small>
+              
+              </span>
+            <span class="estado" data-forma="punto"
+      data-estado="recibida">Activa</span>
+          </a>
+
+          
+          
+        </li>
+      </ul>
+      
+      <p class="texto-chico" data-tono="suave">Mostrando 1 a 12 de 12 organizaciones.</p>
+      
+        
+      
+    </section>
+  </div>
+
+
+</main>
+<footer class="raices-pie">
+  <nav aria-label="Sobre DonaTrack">
+    <ul role="list">
+      <li><a href="publico-nosotros.html">Cómo funciona</a></li>
+      <li><a href="publico-para-donantes.html">Cómo donar</a></li>
+      <li><a href="publico-para-entidades.html">Cómo funciona</a></li>
+      <li><a href="publico-legales.html">Términos y privacidad</a></li>
+      <li><a href="publico-contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <small>DonaTrack, UTN-FRBA, Diseño de Sistemas 2026</small>
+</footer>
+
+<div id="avisos" class="avisos" aria-live="polite" x-data="avisos" x-on:click="cerrar"
+     x-on:mouseenter="pausar" x-on:mouseleave="seguir" x-on:focusin="pausar" x-on:focusout="seguir"></div>
+</body>
+</html>

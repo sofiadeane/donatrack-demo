@@ -1,0 +1,524 @@
+/* Piezas comunes de las pantallas de Raíces: marca, botones, papel y tierra impresos, y cifras. */
+
+/* Las capas CUBE (D32 y D33), declaradas una sola vez y en este orden: la que viene después gana.
+   `base` lleva las reglas propias de los elementos sueltos (antes se llamaba `pico`; Pico.css salió
+   del stack: docs/adr/cliente-liviano/20261114-sin-pico-css-en-el-cliente-liviano.md). `bloques`, `excepciones` y `pantallas`
+   se llenan con el backlog de migración: lo que está sin capa (las hojas de hoy) gana a todas, así
+   que migrar una hoja a una capa nunca cambia lo que ya se ve en las demás. */
+@layer base, tokens, composicion, utilidades, bloques, excepciones, pantallas;
+
+@import url("tokens.css") layer(tokens);
+@import url("composicion.css") layer(composicion);
+@import url("utilidades.css") layer(utilidades);
+@import url("movimiento.css") layer(utilidades);
+@import url("componentes/muestra.css") layer(bloques);
+@import url("componentes/boton.css") layer(bloques);
+@import url("componentes/campo.css") layer(bloques);
+@import url("componentes/subida.css") layer(bloques);
+@import url("componentes/pestanas.css") layer(bloques);
+@import url("componentes/novedades.css") layer(bloques);
+@import url("componentes/cabecera-entidad.css") layer(bloques);
+@import url("componentes/mapa.css") layer(bloques);
+@import url("componentes/sello.css") layer(bloques);
+@import url("componentes/aviso.css") layer(bloques);
+@import url("componentes/carga.css") layer(bloques);
+@import url("componentes/dialogo.css") layer(bloques);
+@import url("componentes/info.css") layer(bloques);
+@import url("componentes/navegacion.css") layer(bloques);
+@import url("componentes/migas.css") layer(bloques);
+@import url("componentes/tarjeta.css") layer(bloques);
+@import url("componentes/etiqueta-entrega.css") layer(bloques);
+@import url("componentes/deslizador.css") layer(bloques);
+@import url("componentes/trama.css") layer(bloques);
+@import url("componentes/lista.css") layer(bloques);
+@import url("componentes/tabla.css") layer(bloques);
+@import url("componentes/noticias.css") layer(bloques);
+@import url("componentes/progreso.css") layer(bloques);
+@import url("componentes/contadores.css") layer(bloques);
+@import url("componentes/bandeja.css") layer(bloques);
+@import url("componentes/almanaque.css") layer(bloques);
+@import url("componentes/huerta.css") layer(bloques);
+@import url("componentes/filtros.css") layer(bloques);
+@import url("componentes/listado.css") layer(bloques);
+@import url("componentes/registro.css") layer(bloques);
+@import url("componentes/plegable.css") layer(bloques);
+@import url("componentes/chip.css") layer(bloques);
+@import url("componentes/campanita.css") layer(bloques);
+@import url("componentes/necesidad.css") layer(bloques);
+@import url("componentes/flecha-redonda.css") layer(bloques);
+@import url("componentes/recorte.css") layer(bloques);
+@import url("componentes/segmentos.css") layer(bloques);
+@import url("componentes/maestro.css") layer(bloques);
+@import url("componentes/buzon.css") layer(bloques);
+@import url("componentes/flota.css") layer(bloques);
+@import url("componentes/paginas.css") layer(bloques);
+@import url("componentes/datos.css") layer(bloques);
+@import url("componentes/icono.css") layer(bloques);
+@import url("componentes/organizacion.css") layer(bloques);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* La base de la guía "Huerta y galpón" (C1-01): el papel, la tinta y el texto en DM Sans con su alto
+   de renglón. */
+body {
+  position: relative;
+  margin: 0;
+  color-scheme: light;
+  background: var(--color-fondo-pagina);
+  color: var(--color-texto);
+  font: 400 var(--tamano-base) / var(--tamano-interlinea-texto) var(--fuente-texto);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Las reglas de los elementos sueltos, el color de los enlaces y el aro de foco son la base: van en
+   la capa `base` para que la composición, los componentes y las hojas de pantalla les ganen sin pelear
+   por especificidad. */
+@layer base {
+  /* Sin márgenes ni viñetas del navegador: el espacio lo ponen la composición y los componentes. */
+  :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend, table) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(ul, ol) {
+    list-style: none;
+  }
+
+  :where(fieldset) {
+    border: 0;
+    min-width: 0;
+  }
+
+  /* Los títulos, en Archivo ancha y pesada; el cuarto, en la letra del texto. */
+  :where(h1, h2, h3) {
+    font-family: var(--fuente-titulo);
+    font-weight: var(--fuente-peso-titulo);
+    font-stretch: var(--fuente-ancho-titulo);
+    line-height: var(--tamano-interlinea-titulo);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--tamano-titulo-1);
+  }
+
+  h2 {
+    font-size: var(--tamano-titulo-2);
+  }
+
+  h3 {
+    font-size: var(--tamano-titulo-3);
+  }
+
+  h4 {
+    font: 700 var(--tamano-base) / 1.3 var(--fuente-texto);
+  }
+
+  /* La parte destacada de un título va derecha, en otro color (piel Huerta, 2026-11-08). */
+  :is(h1, h2, h3, h4) em {
+    font-style: normal;
+  }
+
+  /* El enlace, en verde hondo y subrayado; con el cursor, el subrayado engrosa. */
+  a {
+    color: var(--color-enlace);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  svg {
+    display: block;
+  }
+
+  /* El foco, de un solo color en todo el sitio: un aro de tinta separado por un filete de papel, para
+     que se vea sobre cualquier fondo. */
+  :focus-visible {
+    outline: var(--borde-ancho-foco) solid var(--color-foco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-foco-separador);
+  }
+
+  /* Sobre la tierra del pie, el aro es de paja y el filete, de tierra. */
+  .raices-pie :focus-visible {
+    outline-color: var(--color-foco-sobre-suelo);
+    box-shadow: 0 0 0 2px var(--color-suelo);
+  }
+
+  /* El texto corrido no pasa de unos 70 caracteres por renglón; el chico, un poco menos. */
+  main :where(p) {
+    max-width: var(--medida-texto);
+  }
+
+  main :where(p.texto-chico, .texto-chico p) {
+    max-width: var(--medida-texto-chico);
+  }
+
+  /* Las cabeceras de pantalla y de sección (título y bajada) tienen dos variantes (pulido del
+     2026-12-12): con ilustración, el hero (50 % texto, 50 % dibujo, componentes/huerta :: hero); sin
+     ilustración, todas las demás, con el texto al 100 % del ancho, sin el hueco a la derecha. */
+  main :where(header p, .huerta-cabeza p) {
+    max-width: none;
+  }
+}
+
+/* Lo que solo leen los lectores de pantalla. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Saltar al contenido" (guía "Huerta y galpón", 10-componentes.css:315-316): lo primero que
+   encuentra el teclado. Es un botón (el de la guía, .boton), arriba a la izquierda y fuera de la
+   pantalla; con el foco baja a la vista, encima de la cabecera fija (R11-33). */
+.saltar {
+  position: absolute;
+  left: var(--espacio-2);
+  top: var(--espacio-2);
+  z-index: var(--capa-saltar);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--medida-toque-minimo);
+  padding: 0 var(--espacio-4);
+  translate: 0 -200%;
+  border: var(--borde-tinta);
+  border-radius: var(--radio-boton);
+  background: var(--color-accion-secundaria);
+  color: var(--color-texto-sobre-secundaria);
+  font: 700 var(--tamano-base) / 1.2 var(--fuente-texto);
+  text-decoration: none;
+}
+
+.saltar:focus {
+  translate: none;
+}
+
+/* La barra superior de la huerta (C1-07 y C1-08; guía, 10-componentes.css:317-323 y
+   15-pantallas.css:1-14): la marca, las secciones a la vista desde --medida-quiebre-menu y las
+   acciones de la cuenta, en una fila de papel de 4 rem con el filete abajo. Es la misma en las
+   públicas (.raices-cabecera) y en las privadas (.armazon); el borde de cada una lo dice su hoja
+   (publico-navegacion.css y privado.css). En el celular la pública puede bajar de renglón (la
+   marca, Ingresar y Crear cuenta no entran en 360 px); desde la tableta entra en una. */
+.raices-cabecera,
+.armazon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1) var(--espacio-3);
+  min-height: var(--espacio-6);
+  padding: var(--espacio-1) var(--espacio-3);
+  border-bottom: var(--borde-fino);
+  background: var(--color-fondo-pagina);
+  color: var(--color-texto);
+}
+
+/* --- Lo que queda fijo al desplazarse (R11-33, regla general 5; ficha r11-p2-armazon) -----------
+   Desde la tableta, con la ventana de al menos 37,5 em de alto, la barra superior queda pegada
+   arriba. En el celular arriba no queda nada: el menú ya es la barra fija de abajo
+   (componentes/navegacion.css). La guía pega la barra arriba también en el celular; acá sigue la
+   decisión R11-33 (C1, pendiente para el usuario). Lo que queda fijo es solo visual: el orden del
+   foco y de lectura no cambia. Desde C1 la barra va en una sola fila en todos los anchos fijos y
+   en todas las áreas (la marca, las secciones desde 56 em y las acciones de la cuenta, de 48 px,
+   con 8 px arriba y abajo y el filete): --medida-cabecera-fija es ese alto redondeado hacia arriba
+   a 1/8 rem, y la barra mide justo eso, para que la barra de filtros
+   (componentes/filtros.css) se pegue justo debajo. --medida-filtros-fijos es el alto más alto de
+   la barra de filtros en esos anchos (el de la administración), y solo sirve para que el foco no
+   quede debajo. */
+@media (min-width: 37.5em) and (min-height: 37.5em) {
+  /* `header` pesa más que `.armazon { position: relative }` de privado.css. */
+  body > header:is(.raices-cabecera, .armazon) {
+    position: sticky;
+    top: 0;
+    z-index: var(--capa-encabezado-fijo);
+    min-height: var(--medida-cabecera-fija);
+    align-content: center;
+  }
+
+  :root:has(body > :is(.armazon, .raices-cabecera)) {
+    --medida-cabecera-fija: 4.125rem;
+    --medida-filtros-fijos: 18rem;
+  }
+}
+
+/* En el celular la barra de filtros queda fija si la ventana mide 45 em de alto o más y la barra
+   tiene hasta dos pastillas (componentes/filtros.css). --medida-filtros-fijos es el alto de la más
+   alta de esas barras, medido el 2026-11-12 de 360 a 412 px con las letras cargadas y redondeado
+   hacia arriba a 1/8 rem (157 px, en admin-camiones y donante-entidades). Sin barra fija, no suma
+   nada. Un :has no puede ir dentro de otro, por eso la condición se escribe sobre la página; con
+   :where pesa como :root, menos que las medidas de la tableta de arriba, que mandan desde 37,5 em. */
+@media (min-height: 45em) {
+  :root:where(:has(.filtros-barra):not(:has(.filtros-pildora ~ .filtros-pildora ~ .filtros-pildora))) {
+    --medida-filtros-fijos: 9.875rem;
+  }
+}
+
+@media (min-width: 53.75em) and (min-height: 37.5em) {
+  :root:is(:has(body > .armazon), :has(body > .raices-cabecera)) {
+    --medida-filtros-fijos: 14.5rem;
+  }
+}
+
+@media (min-width: 68.75em) and (min-height: 37.5em) {
+  :root:is(:has(body > .armazon), :has(body > .raices-cabecera)) {
+    --medida-filtros-fijos: 11rem;
+  }
+}
+
+/* El foco no queda tapado (WCAG 2.4.11): Tab, "Saltar al contenido", los enlaces a una parte de la
+   página y el foco que pone el paginador llegan debajo de lo fijo de arriba y encima del menú y del
+   botón fijos de abajo. */
+html {
+  scroll-padding-top: var(--medida-cabecera-fija);
+  scroll-padding-bottom: var(--medida-menu-celular);
+}
+
+/* Del componente listado solo queda fija la barra chica (listado.css, data-fija="si"): las demás no
+   reservan nada. */
+html:has(.filtros-barra, .listado[data-fija="si"]) {
+  scroll-padding-top: calc(var(--medida-cabecera-fija) + var(--medida-filtros-fijos));
+}
+
+html:has([data-fijo="celular"]) {
+  scroll-padding-bottom: calc(var(--medida-menu-celular) + var(--medida-boton-fijo));
+}
+
+/* El botón principal fijo en el celular (data-fijo="celular"): la envoltura del botón de un
+   formulario largo (y de su indicador de envío) queda pegada abajo, encima del menú, sobre papel y
+   con el filete arriba, hasta llegar al final del formulario, donde vuelve a su lugar. Desde la
+   tableta, la envoltura desaparece de la disposición y sus hijos quedan como estaban. */
+[data-fijo="celular"] {
+  position: sticky;
+  bottom: var(--medida-menu-celular);
+  z-index: var(--capa-fijo-pantalla);
+  display: grid;
+  gap: var(--espacio-1);
+  padding-block: var(--espacio-2);
+  border-top: 1px solid var(--color-filete);
+  background: var(--color-fondo-pagina);
+}
+
+@media (min-width: 37.5em) {
+  [data-fijo="celular"] {
+    display: contents;
+  }
+
+  /* Sin el botón fijo, abajo queda solo el menú del celular, hasta 56 em. */
+  html:has([data-fijo="celular"]) {
+    scroll-padding-bottom: var(--medida-menu-celular);
+  }
+}
+
+/* Desde 56 em el menú del celular no está (C1: antes, desde 37,5 em en las privadas). */
+@media (min-width: 56em) {
+  html,
+  html:has([data-fijo="celular"]) {
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* --- La pantalla de carga (R11-40) se sacó en el pulido del 2026-12-13: el enunciado pide
+   esqueletos y ningún indicador de carga a la vista (las letras ya tienen respaldo ajustado en
+   tokens.css). --------------------------------------------------------------------------------- */
+
+@media print {
+  body > header:is(.raices-cabecera, .armazon),
+  .filtros-barra,
+  .listado,
+  [data-fijo="celular"] {
+    position: static;
+  }
+}
+
+/* La marca (guía "Huerta y galpón", 10-componentes.css:324-325): el dibujo y el nombre en la letra
+   de los títulos, de un solo color (C1; antes, "Track" en verde). */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--medida-toque-minimo);
+  color: var(--color-texto);
+  text-decoration: none;
+  font: 850 var(--tamano-titulo-3) / 1 var(--fuente-titulo);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+.marca em {
+  color: inherit;
+  font-style: normal;
+}
+
+/* El pie de la huerta, el corte de suelo (C1-09; guía "Huerta y galpón", 10-componentes.css:380-383):
+   una franja lisa de tierra con la línea de paja arriba, las secciones en una fila que baja de
+   renglón y la firma debajo. Los enlaces van subrayados, en el color del texto de la tierra; el aro
+   de foco, en paja (capa base, más arriba). Antes (variante K, 2026-11-08), la tierra llevaba su
+   textura, las raíces finas y el lema. */
+.raices-pie {
+  display: grid;
+  gap: var(--espacio-2);
+  margin-top: 3rem;
+  padding: var(--espacio-4) max(var(--espacio-3), (100% - 75rem) / 2);
+  border-top: var(--espacio-0) solid var(--color-horizonte);
+  background: var(--color-suelo);
+  color: var(--color-texto-suelo);
+}
+
+.raices-pie ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-4);
+}
+
+.raices-pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+  color: var(--color-texto-suelo);
+  font-weight: 600;
+}
+
+.raices-pie small {
+  font-size: var(--tamano-chico);
+}
+
+/* En los planos de tierra, la tinta no cubre del todo y el papel se asoma en puntitos, también
+   detrás del contenido. Tarjetas, botones y dibujos quedan lisos. Va en la capa `utilidades` para que
+   un bloque le gane: la barra de navegación es fija y, desde la tableta, no lleva la textura. */
+@layer utilidades {
+  .tierra-impresa {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .tierra-impresa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.07;
+    background: var(--color-texto-suelo);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 0 0 0 2.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")
+      0 0 / 260px 260px;
+    pointer-events: none;
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* El título manda en la portada, bien por encima de los títulos de sección (usuario, A/B de arriba,
+   2026-11-01). */
+.hero h1 {
+  margin: 0 0 1.25rem;
+  color: var(--color-tinta);
+  font: 850 var(--tamano-titulo-portada) / 0.94 var(--fuente-titulo);
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* La parte destacada, en verde y derecha (piel Huerta; antes, la segunda tinta corrida). */
+.hero h1 em {
+  color: var(--color-accion-primaria);
+  font-style: normal;
+}
+
+.hero-bajada {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  color: var(--color-tinta);
+  font-size: var(--tamano-bajada-portada);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cifras b {
+  font: 900 1.5rem/1 var(--fuente-cifra);
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.nota {
+  font-size: 0.875rem;
+}
+
+/* El dibujo: trazos que no engordan ni adelgazan al cambiar el ancho. */
+.dibujo {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+}
+
+.dibujo path {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+/* Desde la tableta, el borde de la barra pública, como antes de C1: lo de adentro en 75 rem con 2 rem
+   a cada lado. */
+@media (min-width: 37.5em) {
+  .raices-cabecera {
+    padding-inline: max(2rem, (100% - 71rem) / 2);
+  }
+}
+
+/* View Transitions entre páginas (D32, B0-10): al navegar, el navegador funde la página que se va con
+   la que llega en lugar de cortar. Mejora progresiva: un navegador sin soporte ignora la regla y
+   navega igual, sin animación. Con "reducir movimiento" la regla no se aplica (se resuelve acá, como
+   en las primitivas de movimiento.css). En los intercambios de HTMX rige la configuración de
+   templates/interaccion.html. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--movimiento-duracion-corta);
+  }
+}
+
+/* Con "reducir movimiento", ni siquiera el fundido por defecto: también corta los intercambios de
+   HTMX, que piden la transición sin mirar esa preferencia. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

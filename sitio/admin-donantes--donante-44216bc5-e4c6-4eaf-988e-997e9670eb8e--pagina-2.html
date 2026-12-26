@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donantes - DonaTrack</title>
+  <link rel="stylesheet" href="css/admin-secciones.css">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  
+  <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="htmx-config" content='{"globalViewTransitions": false, "scrollIntoViewOnBoost": false, "defaultFocusScroll": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "[45]..", "swap": true, "error": true}]}'>
+  <script src="webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="js/paneles.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
+  
+  <script src="js/deslizador.js" defer></script>
+  <script src="webjars/alpinejs__csp/3.17.5/dist/cdn.min.js"
+          defer></script>
+
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/paginas.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+
+<body class="raices-privado" hx-indicator="#indicador-carga"
+      data-armazon="galpon">
+<p id="indicador-carga" class="cargando" role="status" aria-live="polite" aria-hidden="true">Cargando…</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<aside class="demo-cartel" aria-label="Sobre esta demo">
+  <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
+  <nav aria-label="Ver la demo como">
+    <span>Ver como</span>
+    <a href="index.html">Visitante</a>
+    <a href="donante-inicio.html">Donante</a>
+    <a href="entidad-inicio.html">Organización</a>
+    <a href="admin-inicio.html">Administración</a>
+  </nav>
+  <p class="demo-aviso" role="status" hidden></p>
+</aside>
+
+<header class="armazon">
+  <a class="marca" href="publico-portada.html" aria-label="DonaTrack, ir a la portada">
+    <img src="img/logo.svg" alt="" width="18" height="24">
+    <span>Dona<em>Track</em></span>
+  </a>
+  
+  
+  
+  
+    <details class="campanita"
+         hx-trigger="campanita:abrir" hx-target="find .campanita-estado" hx-swap="innerHTML"
+         hx-sync="this:replace" hx-get="admin-notificaciones-recientes.html">
+  <summary class="armazon-avisos"
+           aria-label="Notificaciones, 7 sin leer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>
+    </svg>
+    <span class="armazon-avisos-texto">Notificaciones</span>
+    <b class="armazon-avisos-cuenta">7</b>
+  </summary>
+  <div class="campanita-panel" role="group" aria-labelledby="campanita-titulo-admin">
+    <div class="campanita-cabeza">
+      <p class="campanita-titulo" id="campanita-titulo-admin">Notificaciones</p>
+    </div>
+    <p class="campanita-cargando" role="status">Buscando las notificaciones de la administración…</p>
+    <div class="esqueleto campanita-esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="campanita-estado" aria-live="polite"></div>
+    <a class="campanita-todas" href="admin-notificaciones.html">Ver todas las notificaciones</a>
+  </div>
+</details>
+  
+  
+  <details class="navegacion-cuenta">
+  <summary class="navegacion-cuenta-foto" aria-label="Cuenta de administracion@demo.donatrack.test">
+    <img src="img/ilustraciones/planta-orejas.svg" alt="" width="48" height="48">
+  </summary>
+  <div class="navegacion-cuenta-menu">
+    <p><b>administracion@demo.donatrack.test</b><small>Administración</small></p>
+    <a href="admin-perfil.html">Mi perfil</a>
+    
+    <a href="admin-administradores.html">Administradores</a>
+    
+    
+    
+    <a href="publico-ingresar.html">Cambiar contraseña</a>
+    <form method="post" action="index.html">
+  <button class="boton" data-tono="secundario" type="submit">Cerrar sesión</button>
+</form>
+  </div>
+</details>
+  
+  <nav id="menu" class="navegacion" data-forma="cajon" aria-label="Secciones">
+    <svg class="iconos" aria-hidden="true" focusable="false"><symbol id="i-bandeja" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v5.5h-17zM3.5 13.5H9c0 1.7 1.3 3 3 3s3-1.3 3-3h5.5"/></symbol><symbol id="i-caja" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4zM3.5 8L12 12l8.5-4M12 12v9"/></symbol><symbol id="i-cuenta" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 19.5c.5-3 2.7-4.7 6-4.7s5.5 1.7 6 4.7M16 5.8a3 3 0 0 1 0 5.6M18 14.9c1.7.7 2.7 2.2 3 4.6"/></symbol><symbol id="i-camion" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-podio" viewBox="0 0 24 24"><path d="M3.5 20v-6h5.5v6M9 20V8.5h6V20M15 20v-8.5h5.5V20M2.5 20h19"/></symbol><symbol id="i-puntos" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></symbol></svg>
+    <ul role="list">
+      <li data-celular="si"><a
+          href="admin-inicio.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+      <li data-celular="si"><a
+          href="admin-donaciones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-donantes.html" aria-current="page"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+      <li data-celular="no"><a
+          href="admin-entidades.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+      <li data-celular="si"><a
+          href="admin-camiones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-ranking.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      <li class="navegacion-mas"><button type="button" popovertarget="menu-completo"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-puntos"></use></svg><span>Más</span><span
+          class="solo-lectores"> secciones</span></button></li>
+    </ul>
+    <div id="menu-completo" class="navegacion-hoja" popover role="dialog"
+         aria-labelledby="menu-completo-titulo">
+      <div class="navegacion-hoja-cabecera">
+        <p class="marca"><img src="img/logo.svg" alt="" width="18"
+           height="24"><span>Dona<em>Track</em></span></p>
+        <p id="menu-completo-titulo" class="solo-lectores">Secciones</p>
+        <button class="boton" data-tono="secundario" type="button" popovertarget="menu-completo"
+                popovertargetaction="hide">Cerrar</button>
+      </div>
+      
+      <ul role="list">
+        <li><a href="admin-inicio.html" autofocus="autofocus"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+        <li><a href="admin-donaciones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+        <li><a href="admin-donantes.html" aria-current="page"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+        <li><a href="admin-entidades.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+        <li><a href="admin-camiones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+        <li><a href="admin-ranking.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
+  
+
+
+  
+  <div class="pila" data-espacio="4" data-pantalla="donantes">
+    <div class="pila" data-espacio="3">
+      
+      <header class="racimo" data-alinea="entre arriba">
+        <div class="pila" data-espacio="0">
+          <h1>Donantes</h1>
+          <p class="texto-chico" data-tono="suave">62 donantes activos, al 26 de diciembre de 2026, 18:23.</p>
+        </div>
+        <div class="racimo" data-espacio="1">
+          <a class="boton" data-tamano="chico" data-tono="principal"
+             href="admin-donantes-registrar.html">Registrar donante</a>
+          <a class="boton" data-tono="secundario" data-tamano="chico"
+             href="admin-donantes--importar-abrir.html#importar">Importar CSV</a>
+        </div>
+      </header>
+      <nav class="segmentos" aria-label="Vistas de donantes" hx-boost="true">
+  <a href="admin-donantes.html" aria-current="page">Donantes</a>
+  <a href="admin-importaciones.html">Importaciones</a>
+</nav>
+    </div>
+    
+
+    
+    
+
+    
+    
+
+    
+
+    
+
+    
+    
+
+    <section class="pila" data-espacio="4"
+             aria-labelledby="lista-titulo">
+      
+      <h2 id="lista-titulo" tabindex="-1" autofocus="autofocus">Todos los donantes</h2>
+      
+      <form class="listado" role="search" method="get" hx-boost="true"
+      action="admin-donantes.html" aria-label="Filtrar los donantes"
+      hx-disinherit="hx-indicator hx-select-oob">
+  
+
+  <div class="campo listado-buscar">
+    <label for="donantes-buscar">Buscar por nombre o documento</label>
+    <div class="listado-buscar-fila">
+      <input id="donantes-buscar" name="buscar"
+             type="search" autocomplete="off" maxlength="100" value=""
+             placeholder="Por ejemplo: Ana o 20.000.001">
+      <button class="boton" data-tono="principal" type="submit">Buscar</button>
+    </div>
+    
+  </div>
+
+  <div class="listado-linea" role="group" aria-label="Filtros">
+    
+  <button class="listado-pastilla" type="button" popovertarget="donantes-menu-estado">Estado<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="donantes-menu-estado">
+    <fieldset class="listado-opciones">
+  <legend>Estado</legend>
+  <label class="listado-opcion"><input type="radio" name="estado" value="" checked="checked"><span>Todos los estados</span></label><label class="listado-opcion"><input type="radio" name="estado" value="activo"><span>Activos</span></label><label class="listado-opcion"><input type="radio" name="estado" value="baja"><span>Dados de baja</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+  <button class="listado-pastilla" type="button" popovertarget="donantes-menu-tipo">Tipo de donante<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="donantes-menu-tipo">
+    <fieldset class="listado-opciones">
+  <legend>Tipo de donante</legend>
+  <label class="listado-opcion"><input type="radio" name="tipo" value="" checked="checked"><span>Todos los tipos</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="persona"><span>Personas</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="empresa"><span>Empresas</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="ong"><span>ONG</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="institucion"><span>Instituciones</span></label><label class="listado-opcion"><input type="radio" name="tipo" value="gubernamental"><span>Gubernamentales</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+
+    
+
+    <button class="listado-pastilla" type="button" popovertarget="donantes-panel"><svg class="icono"
+        viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle
+        cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Más filtros</button>
+
+    
+  </div>
+
+  <dialog class="listado-panel" popover id="donantes-panel"
+          aria-labelledby="donantes-panel-titulo">
+    <div class="listado-panel-cabeza">
+      <span class="listado-manija" aria-hidden="true"></span>
+      <h2 class="listado-panel-titulo" id="donantes-panel-titulo">Más filtros</h2>
+      <button class="listado-cerrar" type="button" popovertarget="donantes-panel"
+              popovertargetaction="hide" aria-label="Cerrar"><svg class="icono"
+          viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    
+    <div class="listado-panel-cuerpo">
+      <div class="listado-tarjeta">
+        
+
+        
+
+        <details class="listado-seccion" open="open">
+  <summary><span>Qué dona</span><span class="listado-valor">Todas las categorías</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Qué dona</legend>
+  <label class="listado-opcion"><input type="radio" name="dona" value="" checked="checked"><span>Todas las categorías</span></label><label class="listado-opcion"><input type="radio" name="dona" value="7dd627e3-a14a-4cbc-b189-9577f261ef65"><span>Alimentos</span></label><label class="listado-opcion"><input type="radio" name="dona" value="d91c0fe7-7563-4f8b-909c-00a205b0db5e"><span>Blanquería</span></label><label class="listado-opcion"><input type="radio" name="dona" value="ce5f9e0d-9992-414f-bd6e-2285bef53d4c"><span>Electrodomésticos</span></label><label class="listado-opcion"><input type="radio" name="dona" value="c08283c4-3e2a-41f6-9e58-abf526dc7539"><span>Higiene</span></label><label class="listado-opcion"><input type="radio" name="dona" value="77bd2e52-3e0e-457c-b4f6-af22df7f2248"><span>Juguetes</span></label><label class="listado-opcion"><input type="radio" name="dona" value="fe195150-77fe-4a9e-b95a-aabca8b272a7"><span>Muebles</span></label><label class="listado-opcion"><input type="radio" name="dona" value="f2ea4a7a-f337-458e-a4e0-30143bdb6e37"><span>Ropa</span></label><label class="listado-opcion"><input type="radio" name="dona" value="ee5deb9d-a5e5-41d6-a36b-047fcb5859d3"><span>Útiles escolares</span></label>
+  
+</fieldset>
+</details><details class="listado-seccion" open="open">
+  <summary><span>Alta</span><span class="listado-valor">Cualquier fecha</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Alta</legend>
+  <label class="listado-opcion"><input type="radio" name="alta" value="" checked="checked"><span>Cualquier fecha</span></label><label class="listado-opcion"><input type="radio" name="alta" value="hoy"><span>Hoy</span></label><label class="listado-opcion"><input type="radio" name="alta" value="7-dias"><span>Últimos 7 días</span></label><label class="listado-opcion"><input type="radio" name="alta" value="30-dias"><span>Últimos 30 días</span></label><label class="listado-opcion"><input type="radio" name="alta" value="este-mes"><span>Este mes</span></label><label class="listado-opcion"><input type="radio" name="alta" value="mes-anterior"><span>El mes anterior</span></label>
+  
+</fieldset>
+</details>
+      </div>
+
+      <div class="listado-tarjeta">
+        <details class="listado-seccion" open="open">
+  <summary><span>Ordenar</span><span class="listado-valor">Más nuevos primero</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Ordenar</legend>
+  <label class="listado-opcion"><input type="radio" name="orden" value="" checked="checked"><span>Más nuevos primero</span></label><label class="listado-opcion"><input type="radio" name="orden" value="antiguo"><span>Más antiguos primero</span></label><label class="listado-opcion"><input type="radio" name="orden" value="nombre"><span>Por nombre, de la A a la Z</span></label>
+  
+</fieldset>
+</details>
+      </div>
+    </div>
+
+    <div class="listado-panel-pie">
+      
+      <button class="boton" data-tono="secundario" type="button"
+              aria-disabled="true">Limpiar</button>
+      <button class="boton" data-tono="principal" type="submit">Ver resultados</button>
+    </div>
+  </dialog>
+
+  
+</form>
+      
+      
+      
+      
+      <ul class="maestro" data-ficha="fija" role="list">
+        
+        <li><section id="ficha" class="tarjeta maestro-ficha" aria-labelledby="ficha-titulo">
+  <div data-parte="identidad">
+    <div>
+      <h3 id="ficha-titulo">Ailén Salazar</h3>
+      <p>Persona</p>
+    </div>
+    <dl>
+      <div><dt>Documento:</dt> <dd>DNI 90300018</dd></div>
+      
+      <div><dt>Alta:</dt> <dd>26 de diciembre de 2026</dd></div>
+    </dl>
+  </div>
+  <div data-parte="resumen">
+    <p><span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span></p>
+    
+  </div>
+  
+  <div data-parte="contacto" class="pila" data-espacio="2">
+    <h4>Contacto</h4>
+    <dl>
+      <div><dt>Correo:</dt> <dd>ailen.salazar@demo.donatrack.test</dd></div>
+      <div><dt>Teléfono:</dt> <dd>11 55550518 (WhatsApp)</dd></div>
+      <div><dt>Dirección:</dt> <dd>Av. Santa Fe 3100, Palermo</dd></div>
+    </dl>
+    
+    
+  </div>
+  
+  <div data-parte="donaciones" class="pila" data-espacio="2">
+    <h4>Sus donaciones · 4 registradas</h4>
+    
+    
+    
+    <ul class="lista" data-forma="filas"
+        role="list">
+      <li><a href="admin-donaciones-detalle--donacion-1f930e47-d7b0-4e1b-9491-d58b56f19635.html"><span>Caja de lápices de colores · 54 unidades — Entregada — 11 de diciembre</span></a></li>
+      <li><a href="admin-donaciones-detalle--donacion-697292d2-51aa-4570-870e-76a369dd1b63.html"><span>Buzo de frisa para chicos · 9 unidades — Entregada — 6 de noviembre</span></a></li>
+      <li><a href="admin-donaciones-detalle--donacion-5f698589-1b07-4596-90b5-90b1e2501f90.html"><span>Velador de pie con pantalla · 6 unidades — En depósito — 25 de octubre</span></a></li>
+    </ul>
+  </div>
+  <div data-parte="acciones" class="racimo">
+    <a class="boton" data-tono="secundario" href="admin-donaciones--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e.html">Ver sus 4 donaciones</a>
+    <a class="boton" data-tono="secundario" href="admin-donaciones-registrar--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e.html">Registrar una donación</a>
+    <a class="boton" data-tono="secundario" data-parte="cerrar" href="admin-donantes--pagina-2.html#donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e">Cerrar la ficha</a>
+  </div>
+</section></li>
+        <li id="donante-46b02cca-23e7-445b-8dce-363522dfdd17">
+          <a href="admin-donantes--donante-46b02cca-23e7-445b-8dce-363522dfdd17--pagina-2.html#donante-46b02cca-23e7-445b-8dce-363522dfdd17" hx-get="admin-donantes--donante-46b02cca-23e7-445b-8dce-363522dfdd17--pagina-2.html" hx-push-url="true">
+            <span><b>Thiago Duarte</b>
+              <small>Persona · DNI 90300003</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-df38a57a-58f6-4724-9333-4b3898565ee2">
+          <a href="admin-donantes--donante-df38a57a-58f6-4724-9333-4b3898565ee2--pagina-2.html#donante-df38a57a-58f6-4724-9333-4b3898565ee2" hx-get="admin-donantes--donante-df38a57a-58f6-4724-9333-4b3898565ee2--pagina-2.html" hx-push-url="true">
+            <span><b>Marina Quiroga</b>
+              <small>Persona · DNI 90300002</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-2e5e794b-d5fe-4a66-8fbb-6adba4c44363">
+          <a href="admin-donantes--donante-2e5e794b-d5fe-4a66-8fbb-6adba4c44363--pagina-2.html#donante-2e5e794b-d5fe-4a66-8fbb-6adba4c44363" hx-get="admin-donantes--donante-2e5e794b-d5fe-4a66-8fbb-6adba4c44363--pagina-2.html" hx-push-url="true">
+            <span><b>Gonzalo Ibarra</b>
+              <small>Persona · DNI 90300001</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-b2bf68c5-f72c-4578-bfbc-b2883dc55142">
+          <a href="admin-donantes--donante-b2bf68c5-f72c-4578-bfbc-b2883dc55142--pagina-2.html#donante-b2bf68c5-f72c-4578-bfbc-b2883dc55142" hx-get="admin-donantes--donante-b2bf68c5-f72c-4578-bfbc-b2883dc55142--pagina-2.html" hx-push-url="true">
+            <span><b>Valeria Ortiz</b>
+              <small>Persona · DNI 90300000</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-506e1721-9008-41f7-81b4-eabb6a9e76f4">
+          <a href="admin-donantes--donante-506e1721-9008-41f7-81b4-eabb6a9e76f4--pagina-2.html#donante-506e1721-9008-41f7-81b4-eabb6a9e76f4" hx-get="admin-donantes--donante-506e1721-9008-41f7-81b4-eabb6a9e76f4--pagina-2.html" hx-push-url="true">
+            <span><b>Librería El Ateneo Escolar S.R.L.</b>
+              <small>Empresa · CUIT 30902000021</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-6086a405-676c-40fe-a3af-c26d6c255d0a">
+          <a href="admin-donantes--donante-6086a405-676c-40fe-a3af-c26d6c255d0a--pagina-2.html#donante-6086a405-676c-40fe-a3af-c26d6c255d0a" hx-get="admin-donantes--donante-6086a405-676c-40fe-a3af-c26d6c255d0a--pagina-2.html" hx-push-url="true">
+            <span><b>Textil Riachuelo S.A.</b>
+              <small>Empresa · CUIT 30902000011</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-13804092-3339-4671-801b-db5590e39c93">
+          <a href="admin-donantes--donante-13804092-3339-4671-801b-db5590e39c93--pagina-2.html#donante-13804092-3339-4671-801b-db5590e39c93" hx-get="admin-donantes--donante-13804092-3339-4671-801b-db5590e39c93--pagina-2.html" hx-push-url="true">
+            <span><b>Panificadora La Espiga S.R.L.</b>
+              <small>Empresa · CUIT 30902000001</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-0603adf2-9f7d-42d9-bad6-2cd29149c4eb">
+          <a href="admin-donantes--donante-0603adf2-9f7d-42d9-bad6-2cd29149c4eb--pagina-2.html#donante-0603adf2-9f7d-42d9-bad6-2cd29149c4eb" hx-get="admin-donantes--donante-0603adf2-9f7d-42d9-bad6-2cd29149c4eb--pagina-2.html" hx-push-url="true">
+            <span><b>Mariano Medina</b>
+              <small>Persona · DNI 90200029</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-518a3790-ce10-41d2-b198-db2b9b8622e3">
+          <a href="admin-donantes--donante-518a3790-ce10-41d2-b198-db2b9b8622e3--pagina-2.html#donante-518a3790-ce10-41d2-b198-db2b9b8622e3" hx-get="admin-donantes--donante-518a3790-ce10-41d2-b198-db2b9b8622e3--pagina-2.html" hx-push-url="true">
+            <span><b>Sol Luna</b>
+              <small>Persona · DNI 90200028</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-320edaf7-3f6f-4b6c-ab33-5e991bea6310">
+          <a href="admin-donantes--donante-320edaf7-3f6f-4b6c-ab33-5e991bea6310--pagina-2.html#donante-320edaf7-3f6f-4b6c-ab33-5e991bea6310" hx-get="admin-donantes--donante-320edaf7-3f6f-4b6c-ab33-5e991bea6310--pagina-2.html" hx-push-url="true">
+            <span><b>Iván Godoy</b>
+              <small>Persona · DNI 90200027</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-ea0ae186-1fdb-42d5-9bdc-389e2298ea48">
+          <a href="admin-donantes--donante-ea0ae186-1fdb-42d5-9bdc-389e2298ea48--pagina-2.html#donante-ea0ae186-1fdb-42d5-9bdc-389e2298ea48" hx-get="admin-donantes--donante-ea0ae186-1fdb-42d5-9bdc-389e2298ea48--pagina-2.html" hx-push-url="true">
+            <span><b>Lucila Ferreyra</b>
+              <small>Persona · DNI 90200026</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-a6051979-1cbd-4e59-b706-ea51dc9e3f7e">
+          <a href="admin-donantes--donante-a6051979-1cbd-4e59-b706-ea51dc9e3f7e--pagina-2.html#donante-a6051979-1cbd-4e59-b706-ea51dc9e3f7e" hx-get="admin-donantes--donante-a6051979-1cbd-4e59-b706-ea51dc9e3f7e--pagina-2.html" hx-push-url="true">
+            <span><b>Hernán Espinoza</b>
+              <small>Persona · DNI 90200025</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-57871744-d6cc-4a8c-bac6-0635472eb5ba">
+          <a href="admin-donantes--donante-57871744-d6cc-4a8c-bac6-0635472eb5ba--pagina-2.html#donante-57871744-d6cc-4a8c-bac6-0635472eb5ba" hx-get="admin-donantes--donante-57871744-d6cc-4a8c-bac6-0635472eb5ba--pagina-2.html" hx-push-url="true">
+            <span><b>Paula Díaz</b>
+              <small>Persona · DNI 90200024</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-6e245115-8cdb-4615-864b-e8e19e07263a">
+          <a href="admin-donantes--donante-6e245115-8cdb-4615-864b-e8e19e07263a--pagina-2.html#donante-6e245115-8cdb-4615-864b-e8e19e07263a" hx-get="admin-donantes--donante-6e245115-8cdb-4615-864b-e8e19e07263a--pagina-2.html" hx-push-url="true">
+            <span><b>Leandro Cabrera</b>
+              <small>Persona · DNI 90200023</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-7903682f-e3d5-43ad-b131-6ebd5c42024f">
+          <a href="admin-donantes--donante-7903682f-e3d5-43ad-b131-6ebd5c42024f--pagina-2.html#donante-7903682f-e3d5-43ad-b131-6ebd5c42024f" hx-get="admin-donantes--donante-7903682f-e3d5-43ad-b131-6ebd5c42024f--pagina-2.html" hx-push-url="true">
+            <span><b>Daniela Bustos</b>
+              <small>Persona · DNI 90200022</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-2528aad4-5501-4b8c-9031-64ffa83a432c">
+          <a href="admin-donantes--donante-2528aad4-5501-4b8c-9031-64ffa83a432c--pagina-2.html#donante-2528aad4-5501-4b8c-9031-64ffa83a432c" hx-get="admin-donantes--donante-2528aad4-5501-4b8c-9031-64ffa83a432c--pagina-2.html" hx-push-url="true">
+            <span><b>Ramiro Aguirre</b>
+              <small>Persona · DNI 90200021</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-872dd78a-4c21-464b-8f01-bb78156d7d8f">
+          <a href="admin-donantes--donante-872dd78a-4c21-464b-8f01-bb78156d7d8f--pagina-2.html#donante-872dd78a-4c21-464b-8f01-bb78156d7d8f" hx-get="admin-donantes--donante-872dd78a-4c21-464b-8f01-bb78156d7d8f--pagina-2.html" hx-push-url="true">
+            <span><b>Abril Zárate</b>
+              <small>Persona · DNI 90200020</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-32dafb9b-49ea-487f-9453-e4e00571c5d1">
+          <a href="admin-donantes--donante-32dafb9b-49ea-487f-9453-e4e00571c5d1--pagina-2.html#donante-32dafb9b-49ea-487f-9453-e4e00571c5d1" hx-get="admin-donantes--donante-32dafb9b-49ea-487f-9453-e4e00571c5d1--pagina-2.html" hx-push-url="true">
+            <span><b>Lautaro Vega</b>
+              <small>Persona · DNI 90200019</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-9db71e12-84f1-436c-8fec-8ddf8bd3b3cd">
+          <a href="admin-donantes--donante-9db71e12-84f1-436c-8fec-8ddf8bd3b3cd--pagina-2.html#donante-9db71e12-84f1-436c-8fec-8ddf8bd3b3cd" hx-get="admin-donantes--donante-9db71e12-84f1-436c-8fec-8ddf8bd3b3cd--pagina-2.html" hx-push-url="true">
+            <span><b>Micaela Toledo</b>
+              <small>Persona · DNI 90200018</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+        <li id="donante-f70bcf80-ed75-4c4f-9077-0989ad18ed8d">
+          <a href="admin-donantes--donante-f70bcf80-ed75-4c4f-9077-0989ad18ed8d--pagina-2.html#donante-f70bcf80-ed75-4c4f-9077-0989ad18ed8d" hx-get="admin-donantes--donante-f70bcf80-ed75-4c4f-9077-0989ad18ed8d--pagina-2.html" hx-push-url="true">
+            <span><b>Ezequiel Sosa</b>
+              <small>Persona · DNI 90200017</small>
+              <small>Alta: 26 de diciembre de 2026</small></span>
+            <span class="estado" data-estado="cuenta-activo">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  
+  <g><circle class="sello-hecho" cx="11" cy="11" r="9"/><path class="sello-calado sello-calado--fino" d="M7 11.5L10 14.5L15.5 8"/></g>
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Activo</span>
+          </a>
+          
+        </li>
+      </ul>
+      <p class="texto-chico" data-tono="suave">Mostrando 21 a 40 de 62 donantes.</p>
+      
+        <nav class="paginas" aria-label="Páginas de donantes">
+  <ol>
+    <li class="paginas-extremo">
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e.html"
+         aria-label="Primera página">«</a>
+      
+    </li>
+    <li>
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e.html"
+         aria-label="Página anterior">‹</a>
+      
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e.html"
+         aria-label="Página 1">1</a>
+    </li>
+    <li class="paginas-numero">
+      
+      <span aria-current="page"><span class="solo-lectores">Página </span>2</span>
+      
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e--pagina-3.html"
+         aria-label="Página 3">3</a>
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e--pagina-4.html"
+         aria-label="Página 4">4</a>
+    </li>
+    <li class="paginas-lugar">
+      <span aria-hidden="true">2 de 4</span>
+      <span class="solo-lectores">Página 2 de 4</span>
+    </li>
+    <li>
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e--pagina-3.html"
+         aria-label="Página siguiente">›</a>
+      
+    </li>
+    <li class="paginas-extremo">
+      <a hx-boost="true" href="admin-donantes--donante-44216bc5-e4c6-4eaf-988e-997e9670eb8e--pagina-4.html"
+         aria-label="Última página">»</a>
+      
+    </li>
+  </ol>
+</nav>
+      
+    </section>
+  </div>
+
+
+
+</main>
+<footer class="raices-pie">
+  <nav aria-label="Sobre DonaTrack">
+    <ul role="list">
+      <li><a href="publico-nosotros.html">Cómo funciona</a></li>
+      <li><a href="publico-para-donantes.html">Cómo donar</a></li>
+      <li><a href="publico-para-entidades.html">Cómo funciona</a></li>
+      <li><a href="publico-legales.html">Términos y privacidad</a></li>
+      <li><a href="publico-contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <small>DonaTrack, UTN-FRBA, Diseño de Sistemas 2026</small>
+</footer>
+
+<div id="avisos" class="avisos" aria-live="polite" x-data="avisos" x-on:click="cerrar"
+     x-on:mouseenter="pausar" x-on:mouseleave="seguir" x-on:focusin="pausar" x-on:focusout="seguir"></div>
+</body>
+</html>

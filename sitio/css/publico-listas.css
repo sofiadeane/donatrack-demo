@@ -1,0 +1,32 @@
+/* Raíces, sitio A: lo común de las públicas que muestran datos (Entregas y Mapa) y de los registros:
+   la cabecera de la pantalla, las salidas, el lugar de lo que carga, el botón chico y la foto grande
+   de una entrega (los de la portada). Entregas y el Mapa (PUB1) ya no usan la barra de la pública: su
+   listado es el del catálogo. */
+@import url("publico-paginas.css");
+
+/* --- Las salidas, lo que carga, los botones y la foto ------------------------------------------ */
+
+.salidas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.salidas p {
+  margin: 0;
+}
+
+.salidas p a,
+.cuenta-salidas a,
+.casilla-enlace a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+  font-weight: 700;
+}
+
+/* El lugar de lo que todavía carga, en las páginas públicas: más alto que el esqueleto base. */
+.esqueleto {
+  min-height: 12rem;
+}

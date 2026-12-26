@@ -1,0 +1,41 @@
+/* El detalle de una donación (arquetipos A06, A07 y A08 de la guía) y su seguimiento (A07), de la
+   empresa y de la persona. Las piezas son del catálogo (migas, sello, aviso, datos, tarjeta, la raíz
+   de la huerta, la etiqueta de la entrega, el mapa con su recorrido, carga y vacío) y la disposición,
+   de la capa CUBE (pila, racimo y grilla) y de mapa-cuerpo: esta hoja solo dice dónde va cada una,
+   sin colores, fuentes ni filetes. */
+@import url("privado.css");
+/* sellos.css: los pictogramas (.iconos) no ocupan lugar, como en las demás del donante. */
+@import url("sellos.css");
+
+/* Lo que pasó y lo que sigue a la izquierda, la raíz a la derecha, cuando entran (la guía parte en
+   dos columnas), como la entrega con problema de la organización. */
+.grilla:has(> section > .huerta-raiz-pasos) {
+  --medida-grilla: 22rem;
+
+  align-items: start;
+}
+
+/* La foto que falta y la posición que todavía no llegó: el relleno de la tarjeta. */
+main .tarjeta[data-papel="hueco"] {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* Los marcadores del mapa, un píxel más que el toque mínimo: MapLibre los corre a posiciones con
+   fracción de píxel y la caja medida puede quedar en 47,99997 px. */
+[data-parte="mapa"] .mapa-marcador {
+  width: calc(var(--medida-toque-minimo) + 1px);
+  height: calc(var(--medida-toque-minimo) + 1px);
+}
+
+/* Seguimiento en el celular: el mapa, más alto que ancho. Cuadrado, el encuadre deja poco alto entre
+   los márgenes de los botones y de la atribución, y el camión y la organización se tapan. En pantalla
+   ancha manda el alto fijo del bloque (componentes/mapa.css). */
+[data-parte="mapa"] .mapa-real {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 68.75em) {
+  [data-parte="mapa"] .mapa-real {
+    aspect-ratio: auto;
+  }
+}

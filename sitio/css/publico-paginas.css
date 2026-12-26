@@ -1,0 +1,50 @@
+/* Las páginas públicas de Raíces que no son la portada (layout-publico.html): Contacto, Términos y
+   privacidad y /estilos; la importan también publico-conocer, publico-listas y publico-error, por
+   eso se queda (backlog, §13.2). Toma de privado.css el rótulo, el título y los avisos, y de
+   formularios.css los campos; el contenido va centrado y de ancho de lectura (criterios de la
+   cátedra, sección 8). Contacto y Términos y privacidad ya usan las piezas del catálogo: lo suyo
+   acá solo dispone. */
+@import url("privado.css");
+@import url("sellos.css");
+@import url("formularios.css");
+
+.raices-publico main {
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.lectura {
+  max-width: 42rem;
+}
+
+/* --- Contacto (PUB1-09): deriva de A12 de la guía; las piezas son del catálogo. Solo la columna
+   del formulario. ------------------------------------------------------------------------------ */
+.contacto {
+  max-width: var(--medida-formulario);
+}
+
+/* --- Términos y privacidad (PUB1-10): una página de lectura, en el ancho de lectura. -------- */
+.legales {
+  max-width: var(--medida-texto);
+}
+
+/* El índice, en una tarjeta: cada enlace con su lugar para el dedo. */
+.legales nav {
+  --espacio-relleno: var(--espacio-3);
+}
+
+.legales nav ul {
+  margin: 0;
+  padding-inline-start: var(--espacio-4);
+}
+
+.legales nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Al ir a una sección desde el índice, su título no queda debajo de la cabecera fija. */
+.legales section {
+  scroll-margin-top: calc(var(--medida-cabecera-fija) + var(--espacio-3));
+}

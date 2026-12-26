@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar donación - Donaciones - DonaTrack</title>
+  <link rel="stylesheet" href="css/admin-secciones.css">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  
+  <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="htmx-config" content='{"globalViewTransitions": false, "scrollIntoViewOnBoost": false, "defaultFocusScroll": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "[45]..", "swap": true, "error": true}]}'>
+  <script src="webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="js/paneles.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
+  
+  <script src="js/deslizador.js" defer></script>
+  <script src="webjars/alpinejs__csp/3.17.5/dist/cdn.min.js"
+          defer></script>
+
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/paginas.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+
+<body class="raices-privado" hx-indicator="#indicador-carga"
+      data-armazon="galpon">
+<p id="indicador-carga" class="cargando" role="status" aria-live="polite" aria-hidden="true">Cargando…</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<aside class="demo-cartel" aria-label="Sobre esta demo">
+  <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
+  <nav aria-label="Ver la demo como">
+    <span>Ver como</span>
+    <a href="index.html">Visitante</a>
+    <a href="donante-inicio.html">Donante</a>
+    <a href="entidad-inicio.html">Organización</a>
+    <a href="admin-inicio.html">Administración</a>
+  </nav>
+  <p class="demo-aviso" role="status" hidden></p>
+</aside>
+
+<header class="armazon">
+  <a class="marca" href="publico-portada.html" aria-label="DonaTrack, ir a la portada">
+    <img src="img/logo.svg" alt="" width="18" height="24">
+    <span>Dona<em>Track</em></span>
+  </a>
+  
+  
+  
+  
+    <details class="campanita"
+         hx-trigger="campanita:abrir" hx-target="find .campanita-estado" hx-swap="innerHTML"
+         hx-sync="this:replace" hx-get="admin-notificaciones-recientes.html">
+  <summary class="armazon-avisos"
+           aria-label="Notificaciones, 7 sin leer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>
+    </svg>
+    <span class="armazon-avisos-texto">Notificaciones</span>
+    <b class="armazon-avisos-cuenta">7</b>
+  </summary>
+  <div class="campanita-panel" role="group" aria-labelledby="campanita-titulo-admin">
+    <div class="campanita-cabeza">
+      <p class="campanita-titulo" id="campanita-titulo-admin">Notificaciones</p>
+    </div>
+    <p class="campanita-cargando" role="status">Buscando las notificaciones de la administración…</p>
+    <div class="esqueleto campanita-esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="campanita-estado" aria-live="polite"></div>
+    <a class="campanita-todas" href="admin-notificaciones.html">Ver todas las notificaciones</a>
+  </div>
+</details>
+  
+  
+  <details class="navegacion-cuenta">
+  <summary class="navegacion-cuenta-foto" aria-label="Cuenta de administracion@demo.donatrack.test">
+    <img src="img/ilustraciones/planta-orejas.svg" alt="" width="48" height="48">
+  </summary>
+  <div class="navegacion-cuenta-menu">
+    <p><b>administracion@demo.donatrack.test</b><small>Administración</small></p>
+    <a href="admin-perfil.html">Mi perfil</a>
+    
+    <a href="admin-administradores.html">Administradores</a>
+    
+    
+    
+    <a href="publico-ingresar.html">Cambiar contraseña</a>
+    <form method="post" action="index.html">
+  <button class="boton" data-tono="secundario" type="submit">Cerrar sesión</button>
+</form>
+  </div>
+</details>
+  
+  <nav id="menu" class="navegacion" data-forma="cajon" aria-label="Secciones">
+    <svg class="iconos" aria-hidden="true" focusable="false"><symbol id="i-bandeja" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v5.5h-17zM3.5 13.5H9c0 1.7 1.3 3 3 3s3-1.3 3-3h5.5"/></symbol><symbol id="i-caja" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4zM3.5 8L12 12l8.5-4M12 12v9"/></symbol><symbol id="i-cuenta" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 19.5c.5-3 2.7-4.7 6-4.7s5.5 1.7 6 4.7M16 5.8a3 3 0 0 1 0 5.6M18 14.9c1.7.7 2.7 2.2 3 4.6"/></symbol><symbol id="i-camion" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-podio" viewBox="0 0 24 24"><path d="M3.5 20v-6h5.5v6M9 20V8.5h6V20M15 20v-8.5h5.5V20M2.5 20h19"/></symbol><symbol id="i-puntos" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></symbol></svg>
+    <ul role="list">
+      <li data-celular="si"><a
+          href="admin-inicio.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+      <li data-celular="si"><a
+          href="admin-donaciones.html" aria-current="page"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-donantes.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+      <li data-celular="no"><a
+          href="admin-entidades.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+      <li data-celular="si"><a
+          href="admin-camiones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-ranking.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      <li class="navegacion-mas"><button type="button" popovertarget="menu-completo"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-puntos"></use></svg><span>Más</span><span
+          class="solo-lectores"> secciones</span></button></li>
+    </ul>
+    <div id="menu-completo" class="navegacion-hoja" popover role="dialog"
+         aria-labelledby="menu-completo-titulo">
+      <div class="navegacion-hoja-cabecera">
+        <p class="marca"><img src="img/logo.svg" alt="" width="18"
+           height="24"><span>Dona<em>Track</em></span></p>
+        <p id="menu-completo-titulo" class="solo-lectores">Secciones</p>
+        <button class="boton" data-tono="secundario" type="button" popovertarget="menu-completo"
+                popovertargetaction="hide">Cerrar</button>
+      </div>
+      
+      <ul role="list">
+        <li><a href="admin-inicio.html" autofocus="autofocus"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+        <li><a href="admin-donaciones.html" aria-current="page"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+        <li><a href="admin-donantes.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+        <li><a href="admin-entidades.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+        <li><a href="admin-camiones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+        <li><a href="admin-ranking.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
+  
+  <div class="pila" data-espacio="4" data-pantalla="registrar-donacion">
+    <div class="pila" data-espacio="1">
+      <nav class="migas" aria-label="Dónde estás">
+  <ol role="list">
+    <li><a href="admin-donaciones.html">Donaciones</a><svg
+        class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></li>
+    <li aria-current="page">Registrar donación</li>
+  </ol>
+</nav>
+      <h1>Registrar donación</h1>
+      <p>Quién dona, qué llegó y en qué depósito quedó.</p>
+    </div>
+
+    
+    
+    
+    
+
+    
+    <section class="tarjeta pila" data-espacio="3" aria-labelledby="quien-titulo">
+      <h2 id="quien-titulo">1. Quién dona</h2>
+      
+        <p><b>Emilia Krause</b> · <span>DNI 90300010</span></p>
+        <p><a href="admin-donaciones-registrar.html">Elegir otro
+          donante</a></p>
+      
+      
+    </section>
+
+    <form class="pila" data-espacio="4" action="admin-donaciones-registrada.html" method="post" enctype="multipart/form-data" hx-boost="true" hx-indicator="#enviando-admin-donaciones-registrar" hx-select-oob="#avisos"
+          hx-disinherit="hx-indicator hx-select-oob">
+      <p class="texto-chico" data-tono="suave">Los datos con * son obligatorios.</p>
+
+      <h2>2. Qué llegó</h2>
+      <div class="campo">
+        <label for="descripcion">Descripción *</label>
+        <small id="descripcion-ayuda">Por ejemplo: "Caja de alimentos del supermercado Ejemplo".</small>
+        
+        <input id="descripcion" name="descripcion" type="text" required autocomplete="off"
+               value=""
+               placeholder="Por ejemplo: leche en polvo, 10 cajas" aria-describedby="descripcion-ayuda">
+      </div>
+
+      
+      <section class="tarjeta pila" data-espacio="3"
+               aria-labelledby="bien-1-titulo">
+        <h3 id="bien-1-titulo">Bien 1</h3>
+        <div class="grilla" data-espacio="3" role="group" aria-labelledby="bien-1-titulo">
+          <div class="campo">
+            <label for="que-1">Qué es *</label>
+            <input id="que-1" name="bienes[0].que" type="text" required
+                   autocomplete="off" value="" placeholder="Por ejemplo: leche en polvo">
+          </div>
+          <div class="campo">
+            <label for="cantidad-1">Cantidad *</label>
+            
+            <input id="cantidad-1" name="bienes[0].cantidad" type="text"
+                   inputmode="numeric" required autocomplete="off"
+                   value=""
+                   placeholder="Por ejemplo: 10">
+          </div>
+          <div class="campo">
+            <label for="vence-1">Vence el</label>
+            <input id="vence-1" name="bienes[0].vence" type="date">
+          </div>
+          <div class="campo">
+            <label for="estado-1">Estado</label>
+            <select id="estado-1" name="bienes[0].estado">
+              <option>Nuevo</option>
+              <option>Usado</option>
+              <option>Desgastado</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="foto-1">Foto</label>
+            <input id="foto-1" name="bienes[0].foto" type="file"
+                   accept="image/*">
+          </div>
+        </div>
+      </section>
+      <div class="racimo">
+        <button class="boton" data-tono="secundario" type="submit" formaction="admin-donaciones-registrar.html"
+                formmethod="get" formenctype="application/x-www-form-urlencoded"
+                formnovalidate hx-get="admin-donaciones-registrar.html" hx-include="closest form" hx-push-url="true" name="bienes" value="2">Sumar otro bien</button>
+      </div>
+
+      <h2>3. Dónde quedó</h2>
+      <div class="grilla" data-espacio="3">
+        <div class="campo">
+          <label for="deposito">Depósito *</label>
+          <select id="deposito" name="deposito" required>
+            <option>Depósito Central</option>
+            <option>Depósito Sur</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="recepcion">Fecha de recepción *</label>
+          <input id="recepcion" name="recepcion" type="date" value="2026-10-15" required>
+        </div>
+      </div>
+
+      
+      <div data-fijo="celular">
+        <button class="boton" data-tono="principal" type="submit">Registrar donación</button>
+        <p id="enviando-admin-donaciones-registrar" class="cargando htmx-indicator"
+   role="status">Registrando la donación…</p>
+      </div>
+      
+      
+      <input type="hidden" name="donante" value="f5fe8ed4-b39c-4666-86a8-5b846da9925d">
+    </form>
+
+    
+    <p><a href="admin-donaciones.html">Volver sin registrar</a></p>
+  </div>
+
+</main>
+<footer class="raices-pie">
+  <nav aria-label="Sobre DonaTrack">
+    <ul role="list">
+      <li><a href="publico-nosotros.html">Cómo funciona</a></li>
+      <li><a href="publico-para-donantes.html">Cómo donar</a></li>
+      <li><a href="publico-para-entidades.html">Cómo funciona</a></li>
+      <li><a href="publico-legales.html">Términos y privacidad</a></li>
+      <li><a href="publico-contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <small>DonaTrack, UTN-FRBA, Diseño de Sistemas 2026</small>
+</footer>
+
+<div id="avisos" class="avisos" aria-live="polite" x-data="avisos" x-on:click="cerrar"
+     x-on:mouseenter="pausar" x-on:mouseleave="seguir" x-on:focusin="pausar" x-on:focusout="seguir"></div>
+</body>
+</html>

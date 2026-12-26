@@ -1,0 +1,19 @@
+/* Inicio de la organización: la bandeja en tres columnas (componentes/bandeja, prueba ABC del inicio
+   de la empresa, 7 B, replicada el 2026-12-13), que ya dispone sus columnas, y tus necesidades
+   debajo. Las piezas son del catálogo (bandeja, lista en filas, progreso y sello); esta hoja solo
+   dice dónde va cada una. Las salidas (.salidas) siguen en entidad-comun.css. */
+@import url("entidad-comun.css");
+
+/* Al pie de "Ya llegó": el árbol con la cuenta de confirmadas del mes. */
+[data-v="cuenta"] {
+  display: flex;
+  gap: var(--espacio-2);
+  align-items: center;
+  margin: 0;
+  padding-inline: var(--espacio-1);
+}
+
+[data-v="cuenta"] > img {
+  width: auto;
+  height: calc(var(--espacio-6) * 1.5);
+}

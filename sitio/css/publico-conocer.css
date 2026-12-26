@@ -1,0 +1,91 @@
+/* Cómo funciona, Cómo donar y Ayuda (antes Nosotros, Para donantes y Para organizaciones; DA-05):
+   derivan del arquetipo A01 de la guía. Toman de publico-paginas.css el ancho de la página y el de
+   lectura; los bloques (rótulo, bajada, trama, raíz de 5 pasos, cifras, tarjeta, lista, botón) y la
+   composición (pila, grilla, racimo) son del catálogo. Esta hoja solo dispone: el margen del título,
+   el relleno de las tarjetas y las columnas de las preguntas (plegables del catálogo). */
+@import url("publico-paginas.css");
+
+main header h1 {
+  margin: 0;
+}
+
+main .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+main .tarjeta :is(h2, h3, p, ul) {
+  margin-block-end: 0;
+}
+
+/* Entre las secciones de la página, siempre el espacio 5 de la pila de afuera, aunque la sección sea a
+   su vez una pila o una grilla con su propio data-espacio (que redefine --espacio-entre en ella). */
+main > [data-espacio="5"] > * + * {
+  margin-block-start: var(--espacio-5);
+}
+
+/* En una tarjeta con ícono, el texto se acomoda al lado del ícono en lugar de bajar de renglón. */
+main .tarjeta.racimo > p {
+  flex: 1 1 0;
+}
+
+main figure.tarjeta {
+  margin: 0;
+}
+
+/* Las preguntas frecuentes son plegables del catálogo: la pregunta a la izquierda y "Ver" a la derecha,
+   como las filas del Mapa. */
+main .plegable > summary {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Las grillas de tarjetas son listas: sin la sangría del navegador. */
+main .grilla {
+  margin-inline: 0;
+  margin-block-end: 0;
+  padding: 0;
+}
+
+/* En las secciones de lectura (sin pila), el título se separa de su lista. */
+main .lectura:not([data-espacio]) > h2 {
+  margin: 0 0 var(--espacio-2);
+}
+
+/* Cómo funciona (pulido del 2026-12-12, opción A de "Somos nosotros"): debajo del deslizador del
+   recorrido, el texto ("Cómo sabemos que llega" y "Quiénes somos") y la lámina del árbol. En el celular
+   la lámina va arriba del texto, chica. Desde la tableta grande, el texto a la izquierda y la lámina a
+   la derecha, fija mientras se baja (sticky) y sin pasarse del alto del texto: su columna mide lo que
+   el texto, y la lámina no pasa de esa columna. */
+[data-parte="texto-y-lamina"] {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+[data-parte="lamina-fija"] {
+  order: -1;
+}
+
+[data-parte="lamina-fija"] .deslizador-lamina {
+  block-size: calc(var(--espacio-6) * 2.25);
+}
+
+@media (min-width: 53.75em) {
+  [data-parte="texto-y-lamina"] {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--espacio-5);
+  }
+
+  /* La columna de la lámina no estira la fila (pulido del 2026-12-12, sin el hueco antes de "Cómo
+     trabajamos"): no pide alto propio y toma el de la columna del texto, que es la que manda. */
+  [data-parte="lamina-fija"] {
+    order: 0;
+    block-size: 0;
+    min-block-size: 100%;
+  }
+
+  [data-parte="lamina-fija"] .deslizador-lamina {
+    position: sticky;
+    top: calc(var(--medida-cabecera-fija) + var(--espacio-3));
+    block-size: min(calc(var(--espacio-6) * 5.5), 70vh, 100%);
+    padding: var(--espacio-4);
+  }
+}

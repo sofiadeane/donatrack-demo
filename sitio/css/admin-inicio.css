@@ -1,0 +1,232 @@
+/* Hoja compartida del admin: la importa admin-secciones.css, así que la ven todas sus pantallas.
+   Lo propio de "Pendientes" (admin-inicio; ADM1-09 y ADM1-10): la bandeja y el resumen "Cómo está
+   todo" son piezas del catálogo y acá solo se dispone el toque de sus salidas; los gráficos de los
+   últimos 12 meses (R11-42) son parte de esta pantalla y viven acá (DA-30), cada uno en su lámina a
+   todo el ancho con su tabla al lado. */
+@import url("entidad-comun.css");
+
+/* --- Pendientes: las salidas del resumen, juntas debajo de la lista de datos, con su toque de 48 px */
+[data-pantalla="inicio"] [data-parte="salidas"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* El resumen en el celular, en una columna: cada rótulo arriba de su dato (ficha, sección 4); desde
+   el quiebre chico, las dos columnas de la lista de datos del catálogo. */
+[data-pantalla="inicio"] .datos > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-0);
+}
+
+@media (min-width: 37.5em) {
+  [data-pantalla="inicio"] .datos > div {
+    grid-template-columns: revert-layer;
+    gap: revert-layer;
+  }
+}
+
+/* --- R11-42 y DA-30: los gráficos de los últimos 12 meses, cada uno en su lámina ---------------- */
+[data-pantalla="inicio"] [data-tema="grafico"] {
+  --espacio-relleno: var(--espacio-3) var(--espacio-2);
+  min-width: 0;
+}
+
+@media (min-width: 37.5em) {
+  [data-pantalla="inicio"] [data-tema="grafico"] {
+    --espacio-relleno: var(--espacio-3) var(--espacio-4);
+  }
+}
+
+/* El gráfico y su tabla: hasta el quiebre ancho, la tabla debajo; desde ahí, al lado, con el ancho
+   que pide la tabla del catálogo (sus encabezados no se parten) y el resto para el dibujo. */
+[data-tema="grafico"] [data-parte="grafico"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+  align-items: start;
+}
+
+/* Las columnas en minmax(0, 1fr): sin eso, los doce meses piden su ancho de contenido y la página se
+   ensancha en el celular. */
+[data-tema="grafico"] figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2);
+  min-width: 0;
+  margin: 0;
+}
+
+/* Las dos series: lo registrado, neutro y en contorno; lo entregado, lleno de la acción (60-30-10).
+   Se distinguen también por la forma (contorno o lleno), el lugar en el par y la leyenda. */
+[data-parte="leyenda"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-0) var(--espacio-4);
+  margin: 0;
+  font-size: var(--tamano-chico);
+}
+
+[data-parte="leyenda"] span::before {
+  content: "";
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.375rem;
+  border: 1.5px solid var(--color-texto-suave);
+  border-radius: 2px;
+  background: var(--color-pendiente-fondo);
+  vertical-align: -0.125em;
+}
+
+[data-parte="leyenda"] [data-serie="entregadas"]::before {
+  border-color: var(--color-accion-primaria);
+  background: var(--color-accion-primaria);
+}
+
+[data-parte="dibujo"] svg {
+  overflow: visible;
+}
+
+[data-parte="dibujo"] rect[data-serie="registradas"] {
+  fill: var(--color-pendiente-fondo);
+  stroke: var(--color-texto-suave);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-parte="dibujo"] rect[data-serie="entregadas"] {
+  fill: var(--color-accion-primaria);
+}
+
+/* El mes en curso: en trazo punteado, además de la palabra "en curso" debajo. */
+[data-parte="dibujo"] [data-curso] rect {
+  stroke-dasharray: 3 2;
+}
+
+[data-parte="dibujo"] [data-curso] rect[data-serie="entregadas"] {
+  fill: var(--color-salvia);
+  stroke: var(--color-accion-primaria);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-parte="dibujo"] line {
+  stroke: var(--color-filete);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-parte="dibujo"] line[data-parte="base"] {
+  stroke: var(--color-tinta);
+}
+
+/* Mes a mes: la escala a la izquierda, las columnas y los meses debajo, uno por columna. */
+[data-forma="columnas"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 12rem auto;
+  gap: 0.375rem 0.5rem;
+}
+
+[data-forma="columnas"] svg {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+}
+
+[data-parte="escala"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: 1;
+  grid-row: 1;
+  margin: -0.375rem 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+}
+
+[data-parte="meses"] {
+  display: grid;
+  grid-column: 2;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  list-style: none;
+  text-align: center;
+}
+
+[data-parte="meses"] li {
+  display: grid;
+  margin: 0;
+}
+
+[data-parte="curso"] {
+  color: var(--color-texto-suave);
+}
+
+/* Por categoría: el ícono y el nombre arriba de sus dos barras, cada una con su número al final. */
+[data-forma="barras"] {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-forma="barras"] li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5ch;
+  align-items: center;
+  gap: 0.125rem 0.5rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-forma="barras"] [data-parte="nombre"] {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+[data-forma="barras"] [data-parte="nombre"] svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+[data-forma="barras"] li > svg {
+  width: 100%;
+  height: 0.75rem;
+}
+
+[data-forma="barras"] li > span:not([data-parte]) {
+  font-size: var(--tamano-chico);
+  text-align: right;
+}
+
+@media (min-width: 56em) {
+  [data-forma="barras"] li {
+    grid-template-columns: 11rem minmax(0, 1fr) 5ch;
+  }
+
+  [data-forma="barras"] [data-parte="nombre"] {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+}
+
+@media (min-width: 68.75em) {
+  [data-tema="grafico"] [data-parte="grafico"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

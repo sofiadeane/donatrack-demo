@@ -1,0 +1,606 @@
+/* Bloque de navegación (D33, B2-06; armazón de la huerta, C1-08, guía "Huerta y galpón",
+   10-componentes.css:314-356 y 445): la barra de secciones de cada rol y la de las páginas públicas.
+   En el celular y la tableta es el menú del celular: fijo abajo, en la tierra (--color-suelo) con la
+   línea de paja arriba, un ícono sobre cada nombre y la sección actual en papel. La pública
+   (`data-zona="publica"`) lleva así solo su lista de secciones (`.navegacion-barra`, con
+   `.navegacion-icono`) y deja Ingresar y Crear cuenta arriba, en la cabecera (`.navegacion-acceso`).
+   Desde --medida-quiebre-menu (56 em) las secciones pasan a la barra superior, sin íconos: cada una
+   con el fondo salvia bajo el cursor y la actual en tinta. El admin lleva el cajón del galpón
+   (`data-forma="cajon"`, solo dentro de `[data-armazon="galpon"]`; ADM1-01, más abajo): la misma
+   barra del celular con cuatro celdas, una de ellas Más, que abre todas las secciones en un panel
+   de pantalla completa (`.navegacion-hoja`, un popover: anda sin JavaScript), y desde 56 em el
+   cajón, en la tierra, a la izquierda. Se carga en la capa `bloques` desde app.css.
+   Dónde va dentro de la cabecera (el orden y el ancho de la fila) lo dice la hoja de la pantalla.
+   Catálogo: docs/interfaz/componentes.md. */
+
+/* --- El menú del celular: una barra fija abajo, en la tierra ------------------------------------ */
+/* La barra es el menú entero en las privadas y, en las públicas, solo la lista de las secciones. En
+   la guía es `position: sticky` al pie de la pantalla; acá el menú vive dentro de la cabecera, así
+   que queda fijo. Mide --medida-menu-celular con la línea de paja incluida. */
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]),
+.navegacion-barra,
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] {
+  position: fixed;
+  inset: auto 0 0;
+  /* Encima de la barra de filtros y del botón fijos (R11-33) y de lo que se mueve o flota en la
+     página (la pausa y las abejas del hero, hasta 4): se ve siempre. */
+  z-index: var(--capa-menu-celular);
+  border-top: var(--espacio-0) solid var(--color-horizonte);
+  background: var(--color-suelo);
+}
+
+/* Los íconos de la barra (iconos :: navegacion) se definen una vez y no ocupan lugar. */
+.navegacion > .iconos {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Las públicas: el menú queda en la cabecera; de él, solo la barra baja. */
+.navegacion[data-zona="publica"] {
+  display: flex;
+  align-items: center;
+}
+
+.navegacion ul {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacion a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Cada celda: el ícono sobre el nombre, en Archivo angosta, para que "Organizaciones" entre a 320 px
+   sin achicar la letra (guía, 10-componentes.css:445). Si igual no entra, se corta en sílabas (el
+   sitio está en es-AR) y, si el navegador no sabe cortar, en cualquier letra. */
+.navegacion-barra a,
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) a,
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul :is(a, button) {
+  flex-direction: column;
+  gap: 0.125rem;
+  min-height: calc(var(--medida-menu-celular) - var(--espacio-0));
+  padding: var(--espacio-1) 0.125rem;
+  color: var(--color-texto-suelo);
+  font: 600 0.75rem / 1.2 var(--fuente-titulo);
+  font-stretch: var(--fuente-ancho-menu);
+  letter-spacing: 0.01em;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Con 5 celdas (las 5 de la persona que dona), a 360 px cada una mide 72 px y "Mis donaciones" y
+   "Organizaciones" bajaban a un segundo renglón y estiraban la barra (C1, medido): en esa barra la
+   letra va todavía más angosta y más junta, el mismo tamaño. Desde 56 em lo pisa la regla de 5
+   secciones de la barra superior. */
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul:has(> li:nth-child(5)) a {
+  padding-inline: 0;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+
+.navegacion-barra a:hover,
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) a:hover,
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* La sección actual, en papel (criterios de la cátedra: pestañas). */
+.navegacion-barra a[aria-current="page"],
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) a[aria-current="page"],
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a[aria-current="page"] {
+  background: var(--color-fondo-pagina);
+  color: var(--color-texto);
+  font-weight: 750;
+}
+
+/* Sobre la tierra, el aro es de paja y va por dentro de la celda; en la actual, de tinta. */
+.navegacion-barra a:focus-visible,
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) a:focus-visible,
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul :is(a, button):focus-visible {
+  outline-color: var(--color-foco-sobre-suelo);
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+.navegacion-barra a[aria-current="page"]:focus-visible,
+.navegacion:not([data-zona="publica"], [data-forma="cajon"]) a[aria-current="page"]:focus-visible,
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a[aria-current="page"]:focus-visible {
+  outline-color: var(--color-foco);
+}
+
+.navegacion-icono {
+  flex: none;
+  width: var(--espacio-4);
+  height: var(--espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ingresar y Crear cuenta, arriba, en la barra superior: Ingresar como un botón de texto y Crear
+   cuenta como el botón lleno (guía, 10-componentes.css:85-101). */
+.navegacion .navegacion-acceso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-0);
+}
+
+.navegacion .navegacion-acceso a {
+  min-height: var(--medida-toque-minimo);
+  padding: 0 var(--espacio-1);
+  border: var(--borde-tinta);
+  border-color: transparent;
+  border-radius: var(--radio-boton);
+  color: var(--color-enlace);
+  font: 700 var(--tamano-base) / 1.2 var(--fuente-texto);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.navegacion .navegacion-acceso a:hover {
+  background: var(--color-accion-secundaria-activa);
+}
+
+.navegacion .navegacion-acceso a[aria-current="page"] {
+  background: var(--color-salvia);
+}
+
+/* Crear cuenta, como el botón principal. */
+.navegacion .navegacion-destacado a,
+.navegacion .navegacion-destacado a[aria-current="page"] {
+  padding-inline: var(--espacio-3);
+  border-color: var(--color-accion-primaria);
+  background: var(--color-accion-primaria);
+  color: var(--color-texto-sobre-accion);
+  text-decoration: none;
+}
+
+.navegacion .navegacion-destacado a:hover {
+  border-color: var(--color-accion-primaria-activa);
+  background: var(--color-accion-primaria-activa);
+  color: var(--color-texto-sobre-accion);
+}
+
+/* En la barra, el nombre corto: el resto lo leen los lectores de pantalla. */
+.navegacion-largo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- El panel de todas las secciones del admin (Más, en el cajón del galpón) ------------------- */
+/* El panel: la pantalla entera, lisa, de papel; arriba la marca y Cerrar, debajo las secciones. */
+.navegacion-hoja {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem 1rem 2rem;
+  overflow-y: auto;
+  border: 0;
+  background: var(--color-fondo-pagina);
+  color: var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navegacion-hoja:popover-open {
+    animation: var(--movimiento-animacion-aparece);
+  }
+}
+
+.navegacion-hoja:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* La marca a la izquierda y Cerrar a la derecha, a la vista. */
+.navegacion-hoja-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.navegacion-hoja-cabecera .marca {
+  margin: 0;
+}
+
+.navegacion .navegacion-hoja ul {
+  display: grid;
+  grid-auto-flow: row;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-filete);
+}
+
+.navegacion .navegacion-hoja a {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-filete);
+  border-radius: 0;
+  color: var(--color-tinta);
+  font-size: 1.25rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+}
+
+.navegacion .navegacion-hoja a:hover {
+  background: var(--color-salvia);
+}
+
+.navegacion .navegacion-hoja a[aria-current="page"] {
+  background: var(--color-salvia);
+  color: var(--color-accion-primaria-activa);
+}
+
+.navegacion-hoja .navegacion-icono {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.navegacion .navegacion-hoja :focus-visible {
+  outline-color: var(--color-tinta);
+  outline-offset: -4px;
+}
+
+/* --- Desde 56 em, las secciones en la barra superior (guía, 15-pantallas.css:79-84) ------------ */
+/* Las privadas y las públicas cortan en el mismo ancho: el menú del celular deja de verse y las
+   secciones van en la cabecera, después de la marca, sin íconos ni Inicio en las públicas (la marca
+   lleva a la portada). */
+@media (min-width: 56em) {
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]),
+  .navegacion[data-zona="publica"] .navegacion-barra {
+    position: static;
+    border-top: 0;
+    background: none;
+  }
+
+  .navegacion[data-zona="publica"] {
+    flex-wrap: wrap;
+    gap: var(--espacio-3);
+  }
+
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul,
+  .navegacion[data-zona="publica"] ul {
+    display: flex;
+    /* En la barra entran en una fila (C1, medido: la persona con 5 secciones a 896, 1000 y 1100 px,
+       la pública a 896 px y las capturas a 1280 y 1920 px); en una caja más angosta, como las del
+       catálogo, bajan de renglón en lugar de salirse. */
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-0);
+  }
+
+  .navegacion-barra a,
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) a {
+    flex-direction: row;
+    min-height: var(--medida-toque-minimo);
+    padding: 0 var(--espacio-2);
+    border-radius: var(--radio-boton);
+    color: var(--color-texto);
+    font: 600 var(--tamano-base) / 1.2 var(--fuente-texto);
+    letter-spacing: normal;
+    white-space: nowrap;
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+
+  .navegacion-barra a:hover,
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) a:hover {
+    background: var(--color-salvia);
+    text-decoration: none;
+  }
+
+  .navegacion-barra a[aria-current="page"],
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) a[aria-current="page"] {
+    background: var(--color-tinta);
+    color: var(--color-fondo-pagina);
+    font-weight: 600;
+  }
+
+  /* Sobre el papel, el aro de siempre: tinta, afuera, con el filete de papel (app.css). */
+  .navegacion-barra a:focus-visible,
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) a:focus-visible,
+  .navegacion-barra a[aria-current="page"]:focus-visible,
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) a[aria-current="page"]:focus-visible {
+    outline-color: var(--color-foco);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-foco-separador);
+  }
+
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) .navegacion-icono,
+  .navegacion[data-zona="publica"] .navegacion-icono,
+  .navegacion[data-zona="publica"] .navegacion-inicio {
+    display: none;
+  }
+
+  /* Los nombres largos, enteros, como los lee el lector. */
+  .navegacion-largo {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  /* Las secciones, centradas en el lugar que queda entre la marca y el acceso, no pegadas a la
+     marca (pulido del 2026-12-12); Ingresar y Crear una cuenta, aparte, a la derecha. */
+  .navegacion[data-zona="publica"] .navegacion-barra {
+    margin-inline: auto;
+  }
+
+  /* Con 5 secciones (la persona que dona, con Misiones), en la guía no hay un menú tan largo: a 56 em
+     la fila medía 609 px y no entraba con la marca y las acciones (C1, medido a 900 px). Hasta
+     --medida-quiebre-ancho, las secciones van más juntas y en la letra densa. */
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul:has(> li:nth-child(5)) {
+    gap: 0;
+  }
+
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul:has(> li:nth-child(5)) a {
+    padding-inline: var(--espacio-1);
+    font-size: var(--tamano-denso);
+    font-stretch: normal;
+    letter-spacing: normal;
+  }
+}
+
+@media (min-width: 68.75em) {
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul:has(> li:nth-child(5)) {
+    gap: var(--espacio-0);
+  }
+
+  .navegacion:not([data-zona="publica"], [data-forma="cajon"]) ul:has(> li:nth-child(5)) a {
+    padding-inline: var(--espacio-2);
+    font-size: var(--tamano-base);
+  }
+}
+
+/* --- La cuenta: la foto de perfil y su menú desplegable (usuario, 2026-11-08) ------------------- */
+/* `<details class="navegacion-cuenta">`: la foto (`summary.navegacion-cuenta-foto`, una planta por
+   defecto) abre el menú (`.navegacion-cuenta-menu`) con el nombre y el rol, Mi perfil y Salir. Anda
+   sin JavaScript. Como la cuenta de la guía (10-componentes.css:329-331): la foto en un círculo
+   salvia con el borde de tinta, de 48 px para el toque (en la guía, 2,25 rem dentro de un botón de
+   48 px), y el menú con el borde de tinta y la esquina del botón. */
+.navegacion-cuenta {
+  position: relative;
+}
+
+.navegacion-cuenta-foto {
+  display: grid;
+  place-items: center;
+  width: var(--medida-toque-minimo);
+  height: var(--medida-toque-minimo);
+  overflow: hidden;
+  border: var(--borde-tinta);
+  border-radius: var(--radio-pastilla);
+  background: var(--color-salvia);
+  list-style: none;
+  cursor: pointer;
+}
+
+.navegacion-cuenta-foto::-webkit-details-marker {
+  display: none;
+}
+
+.navegacion-cuenta-foto img {
+  width: 100%;
+  height: 100%;
+  padding-top: 0.25rem;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.navegacion-cuenta[open] > .navegacion-cuenta-foto {
+  box-shadow: inset 0 0 0 2px var(--color-tinta);
+}
+
+.navegacion-cuenta-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: 0.25rem;
+  min-width: 14rem;
+  padding: 0.75rem;
+  border: var(--borde-tinta);
+  border-radius: var(--radio-boton);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-papel);
+  color: var(--color-tinta);
+}
+
+.navegacion-cuenta-menu p {
+  display: grid;
+  margin: 0 0 0.25rem;
+  padding: 0 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--color-filete);
+  line-height: 1.3;
+}
+
+.navegacion-cuenta-menu small {
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+.navegacion-cuenta-menu a {
+  display: flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+  padding: 0 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--color-tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navegacion-cuenta-menu a:hover {
+  background: var(--color-salvia);
+}
+
+.navegacion-cuenta-menu a[aria-current="page"] {
+  color: var(--color-accion-primaria);
+}
+
+/* --- El cajón del galpón: el menú del admin (ADM1-01; guía, 10-componentes.css:417-427) -------- */
+/* `data-forma="cajon"`, solo dentro del armazón del galpón (`[data-armazon="galpon"]`, que lleva el
+   admin; DA-18 y DA-27). Hasta 56 em es el menú del celular de arriba, con cuatro celdas: las
+   secciones con `data-celular="si"` (Pendientes, Donaciones y Camiones) y Más (`.navegacion-mas`),
+   que abre todas en el panel (`.navegacion-hoja`). Si la sección actual no está en la barra, Más
+   queda en papel. Desde 56 em es el cajón: las seis secciones en columna, en la tierra, con su
+   ícono, la actual en papel y la de debajo del cursor en la tierra media. La cuenta no va al pie
+   del cajón, como en la guía: queda arriba, en la barra (DA-27). Dónde va en la pantalla (fijo a la
+   izquierda, debajo de la barra de arriba) lo dice privado.css. */
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul > li[data-celular="no"] {
+  display: none;
+}
+
+/* La muestra del cajón en /estilos. Hasta 56 em, la barra del celular del galpón con el ancho de la
+   ficha, sin el mínimo de las otras cajas (muestra.css): sus cuatro celdas (minmax(0, 1fr)) entran
+   enteras, Más incluida, sin desplazarse de costado (DA-27). Desde 56 em, el cajón con su ancho de
+   la pantalla (--medida-cajon, más el borde de la caja): en la ficha de la grilla no entraba y
+   partía "Donaciones" y "Organizaciones" con guion. */
+.muestra-demo [data-ventana][data-armazon="galpon"] {
+  min-width: 0;
+}
+
+/* En la ficha de 360 px cada celda mide unos 58 px y "Donaciones" se partía con guion: la letra va
+   más angosta y más junta, como en la barra de cinco celdas. Con :where(), desde 56 em la pisa el
+   cajón (su font, su padding y su letter-spacing). */
+:where(.muestra-demo [data-ventana])[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul :is(a, button) {
+  padding-inline: 0;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 56em) {
+  .muestra-demo [data-ventana][data-armazon="galpon"] {
+    width: calc(var(--medida-cajon) + 2 * var(--espacio-2));
+    min-width: calc(var(--medida-cajon) + 2 * var(--espacio-2));
+  }
+}
+
+/* La cuenta chica solo va en el cajón (desde 56 em); en la celda del celular no entra. */
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a b {
+  display: none;
+}
+
+[data-armazon="galpon"] .navegacion[data-forma="cajon"] .navegacion-mas button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+[data-armazon="galpon"] .navegacion[data-forma="cajon"]:has(li[data-celular="no"] [aria-current="page"]) .navegacion-mas button {
+  background: var(--color-fondo-pagina);
+  color: var(--color-texto);
+  font-weight: 750;
+}
+
+[data-armazon="galpon"] .navegacion[data-forma="cajon"]:has(li[data-celular="no"] [aria-current="page"]) .navegacion-mas button:focus-visible {
+  outline-color: var(--color-foco);
+}
+
+@media (min-width: 56em) {
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] {
+    position: static;
+    padding: var(--espacio-3) var(--espacio-2);
+    border-top: 0;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul {
+    grid-auto-flow: row;
+    gap: var(--espacio-0);
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul > li[data-celular="no"] {
+    display: block;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] .navegacion-mas {
+    display: none;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--espacio-2);
+    min-height: var(--medida-toque-minimo);
+    padding: 0 var(--espacio-2);
+    border-radius: var(--radio-boton);
+    font: 600 var(--tamano-base) / 1.2 var(--fuente-texto);
+    letter-spacing: normal;
+    text-align: left;
+  }
+
+  /* La cuenta chica de una sección (un b después del nombre, como en las pestañas): a la derecha,
+     en la letra chica. */
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a b {
+    display: inline;
+    margin-left: auto;
+    font-size: var(--tamano-chico);
+    font-weight: 700;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a:hover {
+    background: var(--color-suelo-medio);
+    text-decoration: none;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul a[aria-current="page"] {
+    background: var(--color-fondo-pagina);
+    color: var(--color-texto);
+    font-weight: 700;
+  }
+}
+
+/* Sin ventanas del navegador (popover, navegadores de antes de 2024), Más no abriría nada: no se
+   ve, el panel tampoco, y la barra del celular lleva las seis secciones. */
+@supports not selector(:popover-open) {
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] > ul > li[data-celular="no"] {
+    display: block;
+  }
+
+  [data-armazon="galpon"] .navegacion[data-forma="cajon"] :is(.navegacion-mas, .navegacion-hoja) {
+    display: none;
+  }
+}
+

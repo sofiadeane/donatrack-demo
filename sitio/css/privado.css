@@ -1,0 +1,169 @@
+/* Estructura de las pantallas privadas de Raíces (layout-privado.html): la barra superior con la
+   marca, el menú del rol y las acciones de la cuenta, y el contenido. La barra es la de la huerta
+   (app.css; C1-07, guía "Huerta y galpón"). El menú es el bloque `navegacion`
+   (componentes/navegacion.css): el menú del celular, abajo, hasta --medida-quiebre-menu (56 em;
+   criterios de la cátedra, sección 4) y, desde ahí, las secciones en la barra, después de la marca
+   (guía, 15-pantallas.css:79-84). Acá solo va dónde queda cada cosa en la barra. También: el rótulo y
+   el título de cada pantalla, y el armazón del galpón del admin (al final). */
+@import url("app.css");
+
+/* --- Hasta 56 em: la marca y las acciones de la cuenta arriba; el menú, fijo abajo -------------- */
+.raices-privado {
+  padding-bottom: calc(var(--medida-menu-celular) + var(--espacio-1));
+}
+
+/* El desplegable de la campanita, en el celular, cuelga de la barra entera. */
+.armazon {
+  position: relative;
+}
+
+/* Las acciones de la cuenta (la campanita y la foto) van a la derecha (guía: .barra-acciones). */
+.campanita {
+  margin-left: auto;
+}
+
+main {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: 1rem 1rem 3rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.rotulo {
+  margin: 0 0 0.25rem;
+  color: var(--color-accion-primaria);
+  font: 700 0.78rem/1.2 var(--fuente-titulo);
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+main h1 {
+  margin: 0 0 0.5rem;
+  color: var(--color-tinta);
+  font: 850 clamp(2rem, 5vw, 3.5rem) / 0.94 var(--fuente-titulo);
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* El título de sección es la base: va en la capa `base` para que los componentes (el título del banner
+   de error) le ganen sin pelear por especificidad. */
+@layer base {
+  main h2 {
+    color: var(--color-tinta);
+    font: 850 1.375rem/1.2 var(--fuente-titulo);
+    font-stretch: 120%;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* El código de seguimiento de un banner de error (el papel del banner está en componentes/aviso.css). */
+.aviso-codigo code {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (min-width: 37.5em) {
+  /* El borde de la barra, alineado con el contenido (main, hasta 82 rem). */
+  .armazon {
+    padding-inline: max(2rem, (100% - 82rem) / 2);
+  }
+
+  main {
+    padding: 2rem 2rem 4rem;
+  }
+}
+
+/* --- Desde 56 em: las secciones en la barra, después de la marca ------------------------------- */
+@media (min-width: 56em) {
+  .raices-privado {
+    padding-bottom: 0;
+  }
+}
+
+/* --- El armazón del galpón: el admin (ADM1-02; guía, 15-pantallas.css:16-25 y 98-104) ---------- */
+/* Lo lleva solo el admin (`body[data-armazon="galpon"]`, layout-privado.html; DA-18 y DA-27): el
+   papel claro, los títulos un escalón más chicos y el contenido denso, sin tope de ancho. La barra
+   de arriba es la de la huerta, con la marca, la campana y la cuenta, en todos los anchos (DA-27: la
+   guía la saca desde 56 em). Hasta 56 em el menú es la barra del celular, abajo; desde ahí, el cajón
+   (componentes/navegacion.css) queda fijo a la izquierda, debajo de la barra, y el contenido y el
+   pie empiezan a su derecha. */
+/* --color-fondo-pagina se redefine acá para que lo que pinta papel (la barra fija del listado y su
+   sombra, el panel de Más, la pantalla de carga) salga del papel del galpón y no deje una franja de
+   otro color. */
+[data-armazon="galpon"] {
+  --color-fondo-pagina: var(--color-galpon-fondo);
+  --color-superficie: var(--color-campo);
+}
+
+body[data-armazon="galpon"] > main {
+  max-width: none;
+  padding: var(--espacio-3) var(--espacio-3) var(--espacio-5);
+}
+
+body[data-armazon="galpon"] main h1 {
+  font-size: var(--tamano-titulo-2);
+  line-height: var(--tamano-interlinea-titulo);
+}
+
+@layer base {
+  body[data-armazon="galpon"] main h2 {
+    font-size: var(--tamano-titulo-3);
+  }
+}
+
+/* Lo que va pegado arriba de la barra del listado (el título de la lista o su frase) deja un
+   espacio: .listado lleva margin 0 y la que queda fija (la chica, data-fija="si") pinta un filete de
+   papel hacia arriba (listado.css) que tapaba los rabos de las letras del título. */
+body[data-armazon="galpon"] main :has(+ .listado) {
+  margin-block-end: var(--espacio-2);
+}
+
+@media (min-width: 37.5em) {
+  body[data-armazon="galpon"] > .armazon {
+    padding-inline: var(--espacio-4);
+  }
+
+  body[data-armazon="galpon"] > main {
+    padding: var(--espacio-4) var(--espacio-4) var(--espacio-5);
+  }
+}
+
+/* Desde 56 em la barra de arriba queda fija también en las ventanas bajas: el cajón cuelga de ella. */
+@media (min-width: 56em) {
+  :root:has(body[data-armazon="galpon"]) {
+    --medida-cabecera-fija: 4.125rem;
+  }
+
+  body[data-armazon="galpon"] > header {
+    position: sticky;
+    top: 0;
+    z-index: var(--capa-encabezado-fijo);
+    min-height: var(--medida-cabecera-fija);
+    align-content: center;
+  }
+
+  body[data-armazon="galpon"] > header > .navegacion {
+    position: fixed;
+    inset: var(--medida-cabecera-fija) auto 0 0;
+    width: var(--medida-cajon);
+    overflow-y: auto;
+  }
+
+  body[data-armazon="galpon"] > :is(main, footer) {
+    margin-left: var(--medida-cajon);
+  }
+}
+
+/* Las secciones del donante y de la organización, centradas entre la marca y la campanita, no pegadas
+   a la marca (pulido del 2026-12-12); la campanita y la cuenta quedan juntas a la derecha. El admin
+   lleva el cajón del galpón y no cambia. */
+@media (min-width: 56em) {
+  body:not([data-armazon="galpon"]) > header > .navegacion {
+    margin-inline: auto;
+  }
+}

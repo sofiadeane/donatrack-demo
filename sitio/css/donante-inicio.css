@@ -1,0 +1,5 @@
+/* El inicio de quien dona. La empresa (donante-inicio.html) es la bandeja en tres columnas
+   (componentes/bandeja, prueba ABC del inicio de la empresa, 7 B, 2026-12-13): el bloque ya dispone
+   sus columnas, así que esta hoja no suma nada propio. La persona (persona/donante-inicio.html)
+   dispone lo suyo en persona-inicio.css, que importa esta hoja. */
+@import url("donante-comun.css");

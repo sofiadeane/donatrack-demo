@@ -1,4 +1,4 @@
-# Arma la demo con una versión fija del proyecto del equipo y la publica en GitHub Pages.
+# Publica en GitHub Pages la demo ya armada (sitio/). Cómo se arma: README.md.
 # Requisito único en el repo: Settings → Pages → Source: "GitHub Actions".
 name: Publicar
 
@@ -9,50 +9,22 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages # nunca dos publicaciones a la vez
 
 jobs:
-  armar:
-    name: Armar
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      # El código del equipo no se copia a este repo: se baja en cada publicación.
-      - uses: actions/checkout@v7
-        with:
-          repository: tsorren/DonaTrack-TP-DDS
-          ref: 7b4a4f25d39a7dc01ccbe1d1446c319f76045824
-          path: equipo
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: maven
-      - name: Compilar
-        working-directory: equipo
-        run: mvn -B -pl cliente-liviano -am package -DskipTests -Dspotless.check.skip=true
-      - name: Levantar la aplicación con datos de ejemplo
-        run: |
-          java -jar equipo/cliente-liviano/target/cliente-liviano-1.0.jar \
-            --spring.profiles.active=maqueta --server.port=8090 > aplicacion.log 2>&1 &
-          curl --silent --fail --output /dev/null --retry 60 --retry-delay 2 --retry-all-errors \
-            http://localhost:8090/ || { cat aplicacion.log; exit 1; }
-      - name: Guardar las pantallas
-        run: python3 exportar.py
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: sitio
-
   publicar:
     name: Publicar
-    needs: armar
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency: pages # nunca dos publicaciones a la vez
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: sitio
       - id: deployment
         uses: actions/deploy-pages@v5

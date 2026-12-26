@@ -1,0 +1,328 @@
+/* Las secciones del admin en Raíces (ficha raices-admin-navegable): la misma mesa de trabajo del
+   inicio, con sus listas en la tabla adaptable (.tabla) y sus formularios. Hoja nueva: solo dispone;
+   lo demás viene de las capas CUBE y de la hoja del inicio. */
+@import url("admin-inicio.css");
+
+/* Las celdas de una fila, al medio: el enlace de la primera mide un toque y las demás, un renglón. */
+.tabla :is(th, td) {
+  vertical-align: middle;
+}
+
+/* El enlace al detalle de cada fila se toca con el alto de un toque. */
+.tabla tbody th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* --- Organizaciones (A03, ADM2-04): la cabecera, el listado, la bandeja con ficha (.maestro y
+   .maestro-ficha), el aviso y el paginador son del catálogo; acá queda lo que la pieza no resuelve. */
+
+/* Lo que mandó una pendiente, dentro de la ficha (.maestro-ficha): sin viñetas. */
+[data-pantalla="entidades"] [data-lista="documentos"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Los pictogramas de la lista y de la ficha, a la medida del bloque maestro: sellos.css (sin capa,
+   por entidad-comun.css) le gana a la capa de bloques con su 1,75 rem; revert-layer vuelve a la
+   medida de maestro.css (2,25 rem; 2,75 rem en las necesidades; 4,5 rem el de la identidad de la
+   ficha, con data-tamano="grande", como la muestra de /estilos). */
+[data-pantalla="entidades"] .maestro .categoria-icono {
+  width: revert-layer;
+  height: revert-layer;
+}
+
+/* La ficha mide su propio ancho: con menos de 45 rem (en el galpón, a 1280 px), el resumen va
+   apilado debajo de la identidad, alineado al inicio y con su filete a la izquierda, como en el
+   celular; lado a lado, el nombre quedaba en tres renglones y la bolita lejos de su palabra. Con
+   ancho, la disposición de maestro.css (identidad a la izquierda, resumen a la derecha). */
+[data-pantalla="entidades"] .maestro-ficha {
+  container-type: inline-size;
+}
+
+@container (width < 45rem) {
+  [data-pantalla="entidades"] .maestro-ficha > :is([data-parte="identidad"], [data-parte="resumen"]) {
+    grid-column: 1 / -1;
+  }
+
+  [data-pantalla="entidades"] .maestro-ficha > [data-parte="resumen"] {
+    justify-items: start;
+    text-align: start;
+  }
+
+  [data-pantalla="entidades"] .maestro-ficha [data-parte="resumen"] > dl {
+    padding-inline: var(--espacio-2) 0;
+    border-inline-start: 0.25rem solid var(--color-salvia);
+    border-inline-end: 0;
+  }
+}
+
+/* --- Pendientes, la mesa (R11-24; A03, ADM1-05): la cabecera, las pestañas y la tabla con
+   selección son del catálogo; acá quedan las tarjetas de Conflictos y de Destino. ---------------- */
+
+/* Cada tarjeta (una propuesta de Conflictos o de Destino, una donación), con su relleno (parámetro
+   de .tarjeta), como en la mesa. */
+[data-pantalla="asignaciones"] .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+[data-pantalla="asignaciones"] [data-lista="propuestas"] {
+  gap: var(--espacio-3);
+}
+
+/* La franja del choque: la marca, la frase y el enlace, en un renglón que baja si no entra. */
+[data-pantalla="asignaciones"] [data-parte="franja"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-2);
+}
+
+/* Las tarjetas de una misma fila miden lo mismo y su pie (la fecha y los botones) va abajo de
+   todo: con Descartar cerrado, Aprobar y Descartar quedan a la misma altura en toda la fila (si una
+   lo abre, las vecinas se estiran y su pie baja con el de ella). El relleno de arriba es el espacio
+   de la pila, que el margen automático no deja. */
+[data-pantalla="asignaciones"] [data-lista="propuestas"] > li > .tarjeta {
+  block-size: 100%;
+}
+
+[data-pantalla="asignaciones"] .tarjeta > [data-parte="pie"] {
+  margin-block-start: auto;
+  padding-block-start: var(--espacio-3);
+}
+
+/* Aprobar y Descartar en un renglón, también con Descartar abierto: Aprobar flota al principio, el
+   botón de Descartar sigue a su lado y el motivo se abre debajo de los dos, a todo el ancho de la
+   tarjeta y sin otra caja adentro. Anda sin JavaScript. */
+[data-pantalla="asignaciones"] [data-parte="acciones"] {
+  display: flow-root;
+}
+
+[data-pantalla="asignaciones"] [data-parte="acciones"] > form {
+  float: inline-start;
+  margin-inline-end: var(--espacio-2);
+}
+
+[data-pantalla="asignaciones"] [data-parte="descartar"] > form {
+  clear: both;
+  padding-block-start: var(--espacio-2);
+}
+
+[data-pantalla="asignaciones"] [data-parte="descartar"] .boton {
+  align-self: flex-start;
+}
+
+/* Cada donación de Destino se toca entera. */
+[data-pantalla="asignaciones"] [data-parte="donacion"] {
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Los enlaces con forma de botón (volver, ver todas) miden lo que su texto. */
+[data-pantalla="asignaciones"] .pila > a.boton {
+  align-self: flex-start;
+}
+
+/* Dos tarjetas por fila desde el ancho de escritorio. */
+@media (min-width: 68.75em) {
+  [data-pantalla="asignaciones"] [data-lista="propuestas"] {
+    --medida-columna: 22rem;
+  }
+}
+
+/* --- Registrar donación (A12, ADM1-11): las piezas son del catálogo (migas, aviso, banner, campo,
+   tarjeta, listado y botones); acá quedan la columna del formulario y dónde va cada cosa. -------- */
+
+[data-pantalla="registrar-donacion"] {
+  max-width: var(--medida-formulario);
+}
+
+/* Quién dona y cada bien, con el relleno chico (parámetro de .tarjeta). */
+[data-pantalla="registrar-donacion"] .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* La salida sin registrar, un enlace suelto con su lugar para el dedo. */
+[data-pantalla="registrar-donacion"] > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Desde la tableta la envoltura del botón fijo no arma caja (data-fijo de app.css): el botón toma
+   el espacio de la pila del formulario y mide lo que su texto, como en Confirmar recepción. */
+@media (min-width: 37.5em) {
+  [data-pantalla="registrar-donacion"] form > [data-fijo] > .boton {
+    align-self: start;
+    margin-block-start: var(--espacio-entre);
+  }
+}
+
+/* --- Dar de alta un administrador, la contraseña provisoria y Mi perfil (A12, ADM2-07 y ADM2-08):
+   las piezas son del catálogo; acá quedan la columna del formulario y dónde va cada cosa. ------- */
+
+:is(
+    [data-pantalla="alta-administrador"],
+    [data-pantalla="contrasena-provisoria"],
+    [data-pantalla="perfil-admin"]
+  ) {
+  max-width: var(--medida-formulario);
+}
+
+/* El código de seguimiento del aviso de error es el traceId entero: en el celular baja de renglón
+   en lugar de ensanchar la página. */
+:is(
+    [data-pantalla="administradores"],
+    [data-pantalla="alta-administrador"],
+    [data-pantalla="perfil-admin"]
+  )
+  .aviso-codigo
+  code {
+  overflow-wrap: anywhere;
+}
+
+/* La salida sin dar de alta, un enlace suelto con su lugar para el dedo. */
+[data-pantalla="alta-administrador"] > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Desde la tableta, "Guardar los cambios" mide lo que su texto, como en Registrar donación. */
+@media (min-width: 37.5em) {
+  [data-pantalla="perfil-admin"] form > [data-fijo] > .boton {
+    align-self: start;
+    margin-block-start: var(--espacio-entre);
+  }
+}
+
+/* --- Registrar organización y su error de datos (A12, ADM2-12): las piezas son del catálogo; acá
+   quedan la columna del formulario y dónde va cada cosa, como en Registrar donación. ----------- */
+
+[data-pantalla="registrar-organizacion"] {
+  max-width: var(--medida-formulario);
+}
+
+/* Cada campo de la grilla empieza arriba de su celda: el vecino de la calle con error no estira
+   su control. */
+[data-pantalla="registrar-organizacion"] .grilla {
+  align-items: start;
+}
+
+/* La salida sin registrar, un enlace suelto con su lugar para el dedo. */
+[data-pantalla="registrar-organizacion"] > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Desde la tableta, "Registrar organización" mide lo que su texto, como en Registrar donación. */
+@media (min-width: 37.5em) {
+  [data-pantalla="registrar-organizacion"] form > [data-fijo] > .boton {
+    align-self: start;
+    margin-block-start: var(--espacio-entre);
+  }
+}
+
+/* --- Agregar camión (ADM1, en el diálogo o abierto con el error de datos): cada campo de la grilla
+   empieza arriba de su celda; el vecino de un campo con error no estira su control. ----------- */
+
+#agregar-titulo + form > .grilla {
+  align-items: start;
+}
+
+/* --- Donantes como bandeja (R11-34, ficha r11-p2-admin-bandeja; Donaciones pasó a la tabla, ADM1-08)
+   y el avance de una importación (ADM2-01 y ADM2-02, en el galpón) ------------------------------ */
+
+/* El aviso de una actualización que no llegó, vacío, no suma un espacio de la pila entre las migas
+   y el avance (#avance-etapa es solo para lectores y no ocupa lugar). Sigue en la página, porque es
+   una región que se lee sola. */
+[data-pantalla="importacion"] > #avance-aviso:empty {
+  margin-block-start: 0;
+}
+
+/* Importar y las cifras del avance, con el relleno chico (parámetro de .tarjeta). */
+:is([data-pantalla="donantes"], #avance) > .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* En el celular, la ficha de partida (la primera de la página, sin elegir) no se abre sola: la
+   lista se ve primero. Igual en Donantes y en Organizaciones. "Cerrar la ficha" vuelve al renglón. */
+:is([data-pantalla="donantes"], [data-pantalla="entidades"]) .maestro > li[data-elegido="partida"] > .maestro-ficha {
+  display: none;
+}
+
+/* El renglón no lleva pictograma: el texto toma lo que sobra y el estado mide lo que su palabra. */
+[data-pantalla="donantes"] .maestro > li > a {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+[data-pantalla="donantes"] .maestro > li > a > span:not(.estado) {
+  gap: var(--espacio-1);
+}
+
+/* Desde la tableta: la ficha a la derecha, entera y alineada con la lista, como en Organizaciones;
+   la de partida se ve y "Cerrar la ficha" ya no hace falta. */
+@media (min-width: 53.75em) {
+  :is([data-pantalla="donantes"], [data-pantalla="entidades"]) .maestro > li[data-elegido="partida"] > .maestro-ficha {
+    display: grid;
+  }
+
+  [data-pantalla="donantes"] [data-parte="cerrar"] {
+    display: none;
+  }
+}
+
+/* --- Registrar donante (A12, ADM2-10): deriva de Registrar donación; las piezas son del catálogo
+   (migas, aviso, opciones, campo, tarjeta y botones). Acá quedan la columna del formulario y dónde
+   va cada cosa. ---------------------------------------------------------------------------------- */
+
+[data-pantalla="registrar-donante"] {
+  max-width: var(--medida-formulario);
+}
+
+/* Quién dona, con el relleno chico (parámetro de .tarjeta). */
+[data-pantalla="registrar-donante"] .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* Cada campo de la grilla empieza arriba de su celda: el vecino de un campo con error o con ayuda
+   no estira su control, como en Agregar camión. */
+[data-pantalla="registrar-donante"] form > .grilla {
+  align-items: start;
+}
+
+/* La salida sin registrar, un enlace suelto con su lugar para el dedo. */
+[data-pantalla="registrar-donante"] > p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* Desde la tableta, "Registrar donante" mide lo que su texto, como en Registrar donación. */
+@media (min-width: 37.5em) {
+  [data-pantalla="registrar-donante"] form > [data-fijo] > .boton {
+    align-self: start;
+    margin-block-start: var(--espacio-entre);
+  }
+}
+
+/* --- Camiones (ADM1-07): la cabecera, el listado y la flota (componentes/flota) son del catálogo;
+   acá queda el ancho de la búsqueda. ------------------------------------------------------------ */
+
+/* En el celular, la búsqueda en su renglón y Estado y Capacidad debajo: las dos pastillas a la vista
+   no dejarían lugar para escribir. Desde la tableta, la búsqueda mide a lo sumo un formulario y
+   Estado y Capacidad van pegados a su derecha, en el mismo renglón (pedido de la diseñadora,
+   2026-12-13). */
+[data-pantalla="camiones"] .listado:has(> .listado-buscar):has(> .listado-linea) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 37.5em) {
+  [data-pantalla="camiones"] .listado:has(> .listado-buscar):has(> .listado-linea) {
+    grid-template-columns:
+      minmax(min(100%, var(--medida-cajon)), var(--medida-formulario))
+      minmax(0, max-content);
+  }
+}

@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novedades - DonaTrack</title>
+  <link rel="stylesheet" href="css/donante-comun.css">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  
+  <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="htmx-config" content='{"globalViewTransitions": false, "scrollIntoViewOnBoost": false, "defaultFocusScroll": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "[45]..", "swap": true, "error": true}]}'>
+  <script src="webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="js/paneles.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
+  
+  <script src="js/deslizador.js" defer></script>
+  <script src="webjars/alpinejs__csp/3.17.5/dist/cdn.min.js"
+          defer></script>
+
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/paginas.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+
+<body class="raices-privado" hx-indicator="#indicador-carga">
+<p id="indicador-carga" class="cargando" role="status" aria-live="polite" aria-hidden="true">Cargando…</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<aside class="demo-cartel" aria-label="Sobre esta demo">
+  <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
+  <nav aria-label="Ver la demo como">
+    <span>Ver como</span>
+    <a href="index.html">Visitante</a>
+    <a href="donante-inicio.html">Donante</a>
+    <a href="entidad-inicio.html">Organización</a>
+    <a href="admin-inicio.html">Administración</a>
+  </nav>
+  <p class="demo-aviso" role="status" hidden></p>
+</aside>
+
+<header class="armazon">
+  <a class="marca" href="publico-portada.html" aria-label="DonaTrack, ir a la portada">
+    <img src="img/logo.svg" alt="" width="18" height="24">
+    <span>Dona<em>Track</em></span>
+  </a>
+  
+  <nav id="menu" class="navegacion" aria-label="Secciones">
+    <svg class="iconos" aria-hidden="true" focusable="false">
+  <symbol id="nav-inicio" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v10h4.5v-5.5h3V20H18V10"/></symbol>
+  <symbol id="nav-entregas" viewBox="0 0 24 24"><path d="M4 10.5 12 13.5l8-3v7.5l-8 3-8-3z"/><path d="M12 13.5V21"/><path d="M4 10.5 1.5 7.5l8-3 2.5 3"/><path d="M20 10.5l2.5-3-8-3-2.5 3"/><path d="M4 10.5 12 7.5l8 3"/></symbol>
+  <symbol id="nav-mapa" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.4"/></symbol>
+  
+  <symbol id="nav-donaciones" viewBox="0 0 24 24"><path d="M3 7.5 12 4l9 3.5-9 3.5z"/><path d="M3 7.5v9l9 3.5 9-3.5v-9"/><path d="M12 11v9"/><path d="M15.4 5.3l2.3.9-9 3.5V13l-2.3-.9V8.8z"/></symbol>
+  <symbol id="nav-seguimiento" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="nav-estrella" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.85 6.75 19.6l1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="nav-donantes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5z"/><path d="M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3a5.5 5.5 0 0 1 3.5 5.2v.5"/></symbol>
+  <symbol id="nav-asignar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8 5.4-5.6"/></symbol>
+  <symbol id="nav-camiones" viewBox="0 0 24 24"><path d="M2.5 6h11v10.5h-11z"/><path d="M13.5 9.5h4l3.5 3.8v3.2h-7.5"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></symbol>
+  <symbol id="nav-necesidades" viewBox="0 -94.6 1104 1104"><g fill="currentColor" stroke="none"><path d="M1092.61,490.76c-.82-.72-1.67-1.4-2.5-2.1,0,0,0,0,0,0-1.84-1.27-3.66-2.54-5.56-3.71-1.88-1.16-3.81-2.26-5.78-3.27-.87-.45-1.76-.86-2.63-1.3,0,0-.01,0-.02,0-4.08-1.44-8.14-2.79-12.41-3.6-.26-.05-.53-.08-.79-.12-.26-.02-.59-.04-1-.07-2.12-.14-4.23-.15-6.35-.09-3.16.09-6.12-.54-8.78-1.73-1.61.08-3.22.17-4.82.3-1.64.13-3.27.32-4.91.47-.1,0-.18.02-.27.02-.08.01-.14.03-.23.04-3.14.56-6.27,1.08-9.38,1.77-5.58,1.23-11.09,2.78-16.51,4.59-3.41,1.14-6.78,2.38-10.12,3.71-.32.13-.75.26-1.19.37-1.14.42-2.35,1.15-3.36,1.62-5.14,2.35-10.19,4.87-15.17,7.52-22.58,11.98-43.7,26.57-66.38,38.37-51.67,26.88-100.94,58.16-153.13,84.06,11.14,27.99,8.46,60.5-9.16,86.87-24.17,36.18-68.88,50.87-110.32,36.9l-269-79.6c-13.65-4.04-21.75-15.89-18.31-29.56,3.16-12.56,16.31-21.14,29.88-17.11l195.53,58.19,81.42,23.69c17.88,5.2,36.42-1.52,47.81-15.03,11.58-13.75,14.03-32.73,6.59-49.22-5.62-12.45-15.53-19.17-27.84-24.6l-276.73-121.98c-75.73-33.38-161.94-37.47-239.3-5.3L14.32,546.34C2.85,551.11,0,562.78,0,575.55v291.57c.01,9.22,5.44,16.48,11.99,20.15,7.58,4.25,17.27,4.84,24.68-.55l88.25-64.25c42.19-30.72,96.04-33.76,144.44-16.52l281.65,100.29c45.42,16.17,96.56,9.19,135.13-20.01l382.1-289.39c31.39-23.78,42.64-63.8,31.69-98.96-2.31-2.5-4.75-4.88-7.31-7.12Z"/><path d="M994.24,440.84l-8.03-7.86c-12.64-12.38-46.34-8.84-75.28,7.9l-179.65,88.89c-17.79,10.29-29.63,23.18-33.18,34.45.98.54,1.96,1.07,2.92,1.63,20.61,11.82,39.32,27.16,55.26,44.75,1.98,2.18,3.48,4.58,4.53,7.09,13.9-1.25,30.05-6.36,44.94-14.98l158.96-109.15c28.94-16.74,42.15-40.35,29.52-52.73Z"/><path d="M879.54,382.28l-10.33-6.09c-16.27-9.59-47.1.64-68.86,22.84l-140.24,123.08c-5.84,5.95-10.42,12.16-13.7,18.25,2.67,1.19,5.32,2.42,7.95,3.68,2.64,1.26,5.26,2.54,7.91,3.77.48.22,1.25.7,1.87,1.1-.26-.18-.55-.38-.93-.64,1.05.72,2.65,1.04,3.83,1.51,11.64,4.7,23.1,9.83,34,16.08,13.32,7.64,25.84,16.76,37.34,26.99,6.2-3.93,12.2-8.7,17.63-14.25l113.6-138.77c21.76-22.2,26.21-47.97,9.94-57.55Z"/><path d="M835.18,261.75l-7.47,10.57c-9.81,13.88-20.5,26.63-32.52,38.69l-23.43,23.5c-19.47,18.68-40.1,35.86-61.55,52.39-36.53,28.14-74.83,53.71-114.62,76.79l-5.9,3.15c-.65.35-1.92,1.76-2.9,1.2l-10.5-5.89-13.95-8.39-23.44-14.66c-58.23-37.7-118.84-83.64-165.6-135.09-35.13-38.65-71.13-91.05-72.28-144.75-.51-23.94,4.48-47.08,14.4-68.79,7.21-15.79,17.21-29.67,28.92-42.37,5.24-5.68,10.78-10.22,16.85-15,52.95-41.73,127.85-44.18,183.43-6.17,5.49,3.75,10.64,7.21,15.33,11.89l14.27,14.23,12,15.19c.28.36.06,1.33.8,1.41,1.03.11.83-.7,1.33-1.42,20.56-29.59,49.81-51.38,84.37-61.7,50.94-15.2,105.88-3.47,146.12,31.03,4.75,4.07,9.04,7.9,13.3,12.72,10.66,12.05,19.98,25.1,26.7,39.8l7.95,20.74c8.59,29.28,9.38,60.16-.4,89.11l-3.44,10.18c-3.57,10.56-8.74,20.28-14.24,29.99l-13.5,21.65Z"/></g></symbol>
+  
+  <symbol id="nav-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.1.9-1.1 1.7M12 16.8v.2"/></symbol>
+  <symbol id="nav-entidades" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8.5 2.2c0 6-8.5 11.1-8.5 11.1z"/></symbol>
+</svg>
+    <ul role="list">
+      <li><a href="donante-inicio.html"><svg class="navegacion-icono" aria-hidden="true"
+          focusable="false"><use href="#nav-inicio"></use></svg><span>Inicio</span></a></li>
+      <li><a href="donante-donaciones.html"><svg class="navegacion-icono" aria-hidden="true"
+          focusable="false"><use href="#nav-donaciones"></use></svg><span>Donaciones</span></a></li>
+      <li><a href="donante-entidades.html"><svg class="navegacion-icono" aria-hidden="true"
+          focusable="false"><use href="#nav-entidades"></use></svg><span>Organizaciones</span></a></li>
+      <li><a href="donante-misiones.html"><svg class="navegacion-icono" aria-hidden="true"
+          focusable="false"><use href="#nav-estrella"></use></svg><span>Misiones</span></a></li>
+      <li><a href="publico-para-donantes.html"><svg class="navegacion-icono" aria-hidden="true"
+          focusable="false"><use href="#nav-ayuda"></use></svg><span>Cómo donar</span></a></li>
+    </ul>
+  </nav>
+  
+  
+    <details class="campanita"
+         hx-trigger="campanita:abrir" hx-target="find .campanita-estado" hx-swap="innerHTML"
+         hx-sync="this:replace" hx-get="donante-notificaciones-recientes.html">
+  <summary class="armazon-avisos"
+           aria-label="Notificaciones, 16 sin leer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>
+    </svg>
+    <span class="armazon-avisos-texto">Notificaciones</span>
+    <b class="armazon-avisos-cuenta">16</b>
+  </summary>
+  <div class="campanita-panel" role="group" aria-labelledby="campanita-titulo-donante">
+    <div class="campanita-cabeza">
+      <p class="campanita-titulo" id="campanita-titulo-donante">Notificaciones</p>
+    </div>
+    <p class="campanita-cargando" role="status">Buscando tus notificaciones…</p>
+    <div class="esqueleto campanita-esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="campanita-estado" aria-live="polite"></div>
+    <a class="campanita-todas" href="donante-notificaciones.html">Ver todas las notificaciones</a>
+  </div>
+</details>
+  
+  
+  <details class="navegacion-cuenta">
+  <summary class="navegacion-cuenta-foto" aria-label="Cuenta de Lucía Fernández">
+    <img src="img/ilustraciones/planta-orejas.svg" alt="" width="48" height="48">
+  </summary>
+  <div class="navegacion-cuenta-menu">
+    <p><b>Lucía Fernández</b><small>Persona donante</small></p>
+    <a href="donante-perfil.html">Mi perfil</a>
+    
+    
+    
+    <a href="publico-nosotros.html">Cómo funciona</a>
+    
+    <a href="publico-ingresar.html">Cambiar contraseña</a>
+    <form method="post" action="index.html">
+  <button class="boton" data-tono="secundario" type="submit">Cerrar sesión</button>
+</form>
+  </div>
+</details>
+  
+  
+</header>
+<main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
+  
+  
+  
+  
+  
+
+  <div class="pila" data-espacio="4">
+    <header class="pila" data-espacio="2">
+      <p class="rotulo">Novedades</p>
+      <h1>Novedades</h1>
+      
+      <p class="bajada">16 sin leer. Cada aviso cuenta qué pasó con una de tus donaciones o con una necesidad nueva.</p>
+      
+        <aside class="aviso-breve" data-pista role="note" data-pista-id="notificaciones" aria-labelledby="notificaciones-titulo">
+  <div>
+    <p class="rotulo">Para empezar</p>
+    <h2 id="notificaciones-titulo">Organizá tus notificaciones</h2>
+    <p>Podés buscar, filtrar y ordenar los avisos. También podés elegir si querés verlos agrupados o sin agrupar.</p>
+  </div>
+  <button class="boton" data-tono="secundario" data-tamano="chico" type="button"
+          data-pista-cerrar>Entendido</button>
+</aside>
+      
+    </header>
+
+    
+
+    
+    
+
+    
+
+    
+      <div class="pila"
+     data-espacio="4">
+
+  
+  <form class="listado" role="search" method="get" hx-boost="true"
+      action="donante-notificaciones.html" aria-label="Buscar y filtrar las notificaciones"
+      hx-disinherit="hx-indicator hx-select-oob">
+  
+
+  <div class="campo listado-buscar">
+    <label for="notificaciones-buscar">Buscar en las notificaciones</label>
+    <div class="listado-buscar-fila">
+      <input id="notificaciones-buscar" name="buscar"
+             type="search" autocomplete="off" maxlength="100" value=""
+             placeholder="Por ejemplo: camión">
+      <button class="boton" data-tono="principal" type="submit">Buscar</button>
+    </div>
+    
+  </div>
+
+  <div class="listado-linea" role="group" aria-label="Filtros">
+    
+  <button class="listado-pastilla" type="button" popovertarget="notificaciones-menu-estado">Estado<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="notificaciones-menu-estado">
+    <fieldset class="listado-opciones">
+  <legend>Estado</legend>
+  <label class="listado-opcion"><input type="radio" name="estado" value="" checked="checked"><span>Todos los estados</span></label><label class="listado-opcion"><input type="radio" name="estado" value="sin-leer"><span>Sin leer</span></label><label class="listado-opcion"><input type="radio" name="estado" value="leidas"><span>Leídas</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+  <button class="listado-pastilla" type="button" popovertarget="notificaciones-menu-categoria">Categoría<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="notificaciones-menu-categoria">
+    <fieldset class="listado-opciones">
+  <legend>Categoría</legend>
+  <label class="listado-opcion"><input type="radio" name="categoria" value="" checked="checked"><span>Todas las categorías</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="camino"><span>Donaciones en camino</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="entregadas"><span>Donaciones entregadas</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="asignadas"><span>Donaciones asignadas</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="problemas"><span>Problemas en la entrega</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="otras"><span>Otras novedades</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+
+    
+
+    <button class="listado-pastilla" type="button" popovertarget="notificaciones-panel"><svg class="icono"
+        viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle
+        cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Más filtros</button>
+
+    
+  </div>
+
+  <dialog class="listado-panel" popover id="notificaciones-panel"
+          aria-labelledby="notificaciones-panel-titulo">
+    <div class="listado-panel-cabeza">
+      <span class="listado-manija" aria-hidden="true"></span>
+      <h2 class="listado-panel-titulo" id="notificaciones-panel-titulo">Más filtros</h2>
+      <button class="listado-cerrar" type="button" popovertarget="notificaciones-panel"
+              popovertargetaction="hide" aria-label="Cerrar"><svg class="icono"
+          viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    
+    <div class="listado-panel-cuerpo">
+      
+
+      <div class="listado-tarjeta">
+        <details class="listado-seccion" open="open">
+  <summary><span>Agrupar</span><span class="listado-valor">Sin agrupar</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Agrupar</legend>
+  <label class="listado-opcion"><input type="radio" name="agrupar" value="" checked="checked"><span>Sin agrupar</span></label><label class="listado-opcion"><input type="radio" name="agrupar" value="fecha"><span>Por fecha</span></label>
+  
+</fieldset>
+</details><details class="listado-seccion" open="open">
+  <summary><span>Ordenar</span><span class="listado-valor">Más recientes primero</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Ordenar</legend>
+  <label class="listado-opcion"><input type="radio" name="orden" value="" checked="checked"><span>Más recientes primero</span></label><label class="listado-opcion"><input type="radio" name="orden" value="antiguas"><span>Más antiguas primero</span></label>
+  
+</fieldset>
+</details>
+      </div>
+    </div>
+
+    <div class="listado-panel-pie">
+      
+      <button class="boton" data-tono="secundario" type="button"
+              aria-disabled="true">Limpiar</button>
+      <button class="boton" data-tono="principal" type="submit">Ver resultados</button>
+    </div>
+  </dialog>
+
+  
+</form>
+
+  
+
+  
+  
+
+  
+  
+  <form class="buzon" action="donante-notificaciones-leidas.html" method="post" x-data="buzon" x-on:change="cambiar" aria-labelledby="buzon-lista">
+    <h2 id="buzon-lista" class="solo-lectores" tabindex="-1">Tus notificaciones</h2>
+    <div class="buzon-cabeza">
+      <label hidden x-bind:hidden="sinCasillas"><input type="checkbox"
+             x-ref="todas"> Seleccionar todas</label>
+      <button class="boton" data-tono="secundario" data-tamano="chico" type="submit"
+              x-text="rotulo">Marcar todas como leídas</button>
+      <p class="buzon-nota texto-chico">Son las 16 sin leer de tu cuenta, también las de otras páginas.</p>
+      
+    </div>
+    <div class="buzon-columnas" aria-hidden="true"><span>Mensaje</span><span>Asociada a</span><span>Hace
+      cuánto</span></div>
+    
+      <section class="buzon-grupo" aria-label="Notificaciones">
+        
+        <ol role="list">
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="a6d88bb9-1039-4fc9-96c0-f9455efab300"><span class="solo-lectores">Elegir: La entrega tuvo un problema</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>La entrega tuvo un problema</strong></p>
+    <p>No pudimos entregar tu donación de Silla escolar de madera. Motivo: No había nadie en la sede para recibir.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-3a7fb580-547b-49dd-8f50-d47c583c3520.html">Ver la donación<span class="solo-lectores">: La entrega tuvo un problema, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path d="M12 3.5l9 16H3zM12 10v4M12 17v.01"/>
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Problemas en la entrega</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="a6d88bb9-1039-4fc9-96c0-f9455efab300"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: La entrega tuvo un problema</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="8598893a-5b1d-471f-a74d-8a7728c4303b"><span class="solo-lectores">Elegir: Donación en camino</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación en camino</strong></p>
+    <p>El camión salió a entregar tu donación de Rompecabezas de 500 piezas. Seguí el recorrido en tiempo real: /seguimiento/4e73dd3b-ce0c-4580-976f-82afc0162b21</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-83af94fc-a239-48cd-ac7f-b7b840479b26.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="8598893a-5b1d-471f-a74d-8a7728c4303b"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación en camino</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="3e5adafe-1d7c-40b4-bb92-eaa330def70d"><span class="solo-lectores">Elegir: Donación en camino</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación en camino</strong></p>
+    <p>El camión salió a entregar tu donación de Shampoo familiar de 930 ml. Seguí el recorrido en tiempo real: /seguimiento/4e73dd3b-ce0c-4580-976f-82afc0162b21</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-1ecc9cc1-9f18-41f4-a505-c3b66c432e30.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="3e5adafe-1d7c-40b4-bb92-eaa330def70d"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación en camino</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="21a9509a-29c9-405e-8a64-736eb57f9ff6"><span class="solo-lectores">Elegir: Donación en camino</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación en camino</strong></p>
+    <p>El camión salió a entregar tu donación de Silla escolar de madera. Seguí el recorrido en tiempo real: /seguimiento/4e73dd3b-ce0c-4580-976f-82afc0162b21</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-3a7fb580-547b-49dd-8f50-d47c583c3520.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="21a9509a-29c9-405e-8a64-736eb57f9ff6"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación en camino</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="e49e3d0a-485b-4a8a-9e3c-cc620a303a48"><span class="solo-lectores">Elegir: Donación asignada</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación asignada</strong></p>
+    <p>Tu donación de Rompecabezas de 500 piezas fue asignada a Escuela Primaria N.º 12 D.E. 11.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-83af94fc-a239-48cd-ac7f-b7b840479b26.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="e49e3d0a-485b-4a8a-9e3c-cc620a303a48"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación asignada</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="4f6af2b9-8855-4fe6-8516-570d5013c327"><span class="solo-lectores">Elegir: Donación asignada</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación asignada</strong></p>
+    <p>Tu donación de Silla escolar de madera fue asignada a Escuela Primaria N.º 12 D.E. 11.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-3a7fb580-547b-49dd-8f50-d47c583c3520.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="4f6af2b9-8855-4fe6-8516-570d5013c327"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación asignada</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="4941f5ab-4194-46df-b4ec-90634b200eb5"><span class="solo-lectores">Elegir: Donación asignada</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación asignada</strong></p>
+    <p>Tu donación de Shampoo familiar de 930 ml fue asignada a Comedor Los Pibes de Barracas.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-1ecc9cc1-9f18-41f4-a505-c3b66c432e30.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-12-26T18:21" title="26 de diciembre de 2026, 18:21">hace 1 minuto</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="4941f5ab-4194-46df-b4ec-90634b200eb5"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación asignada</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="031d48e2-75fa-582f-a123-743bdce4b6bb"><span class="solo-lectores">Elegir: Donación entregada</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación entregada</strong></p>
+    <p>¡Gracias! Escuela Primaria N.º 12 D.E. 11 recibió tu donación de Pizarrón blanco de 120 x 80. Comprobante de entrega: 19/11/2026 11:21 - camión AD789KM</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-ba14ae5e-ef26-456e-bef0-d26727b8b542.html">Ver la donación<span class="solo-lectores">: Donación entregada, <time datetime="2026-11-19T11:21" title="19 de noviembre de 2026, 11:21">19 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones entregadas</span>
+    <time datetime="2026-11-19T11:21" title="19 de noviembre de 2026, 11:21">19 de noviembre</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="031d48e2-75fa-582f-a123-743bdce4b6bb"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación entregada</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="5a04ac5c-946a-5575-9a8f-0e634ede18fa"><span class="solo-lectores">Elegir: Donación en camino</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación en camino</strong></p>
+    <p>El camión salió a entregar tu donación de Pizarrón blanco de 120 x 80. Seguí el recorrido en tiempo real: /seguimiento/df50140f-d45d-4206-a42c-bf5f0359bb55</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-ba14ae5e-ef26-456e-bef0-d26727b8b542.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-11-19T09:15" title="19 de noviembre de 2026, 9:15">19 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-11-19T09:15" title="19 de noviembre de 2026, 9:15">19 de noviembre</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="5a04ac5c-946a-5575-9a8f-0e634ede18fa"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación en camino</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación asignada</p>
+    <p>Tu donación de Pizarrón blanco de 120 x 80 fue asignada a Escuela Primaria N.º 12 D.E. 11.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-ba14ae5e-ef26-456e-bef0-d26727b8b542.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-11-18T12:00" title="18 de noviembre de 2026, 12:00">18 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-11-18T12:00" title="18 de noviembre de 2026, 12:00">18 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="1cec7469-467c-5649-8793-4e1727430573"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación asignada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación entregada</p>
+    <p>¡Gracias! Comedor Los Pibes de Barracas recibió tu donación de Banana ecuatoriana. Comprobante de entrega: 04/11/2026 10:24 - camión AE123BD</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-111ecd27-73a3-4ca4-93b3-e840f9d4415c.html">Ver la donación<span class="solo-lectores">: Donación entregada, <time datetime="2026-11-04T10:24" title="4 de noviembre de 2026, 10:24">4 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones entregadas</span>
+    <time datetime="2026-11-04T10:24" title="4 de noviembre de 2026, 10:24">4 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="90e1b77d-edad-597f-866e-09401846cd88"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación entregada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación entregada</p>
+    <p>¡Gracias! Club Social y Deportivo Caseros recibió tu donación de Buzo de frisa para chicos. Comprobante de entrega: 04/11/2026 10:08 - camión AD789KM</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-8c36c1ca-1d4f-469c-8de7-7555368af417.html">Ver la donación<span class="solo-lectores">: Donación entregada, <time datetime="2026-11-04T10:08" title="4 de noviembre de 2026, 10:08">4 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones entregadas</span>
+    <time datetime="2026-11-04T10:08" title="4 de noviembre de 2026, 10:08">4 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="30d248ed-a4f1-5f30-a7ae-93a2be8eb5fb"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación entregada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación en camino</p>
+    <p>El camión salió a entregar tu donación de Buzo de frisa para chicos. Seguí el recorrido en tiempo real: /seguimiento/58b4dd19-806b-4567-96bf-2d4a4f70a34c</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-8c36c1ca-1d4f-469c-8de7-7555368af417.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-11-04T09:15" title="4 de noviembre de 2026, 9:15">4 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-11-04T09:15" title="4 de noviembre de 2026, 9:15">4 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="388d1c34-70ac-50a5-bbca-f1ec55a29507"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación en camino</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación en camino</p>
+    <p>El camión salió a entregar tu donación de Banana ecuatoriana. Seguí el recorrido en tiempo real: /seguimiento/54098e23-cfff-4e49-a3be-fac2991f5ce0</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-111ecd27-73a3-4ca4-93b3-e840f9d4415c.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-11-04T09:00" title="4 de noviembre de 2026, 9:00">4 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-11-04T09:00" title="4 de noviembre de 2026, 9:00">4 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="9baa1853-7d70-5597-8907-3510a0071b34"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación en camino</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación asignada</p>
+    <p>Tu donación de Banana ecuatoriana fue asignada a Comedor Los Pibes de Barracas.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-111ecd27-73a3-4ca4-93b3-e840f9d4415c.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-11-03T14:00" title="3 de noviembre de 2026, 14:00">3 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-11-03T14:00" title="3 de noviembre de 2026, 14:00">3 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="9f5600bf-db04-5894-8fb8-cba3ff3dea8d"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación asignada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación asignada</p>
+    <p>Tu donación de Buzo de frisa para chicos fue asignada a Club Social y Deportivo Caseros.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-8c36c1ca-1d4f-469c-8de7-7555368af417.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-11-02T14:00" title="2 de noviembre de 2026, 14:00">2 de noviembre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-11-02T14:00" title="2 de noviembre de 2026, 14:00">2 de noviembre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="4fac2d39-af55-5d92-a28f-d4fe042a868e"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación asignada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="no">
+  <label class="buzon-casilla"><input type="checkbox" name="elegidas" value="08d0894e-3713-5391-b72c-c10c0465060d"><span class="solo-lectores">Elegir: Donación entregada</span></label>
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Sin leer: </span><strong>Donación entregada</strong></p>
+    <p>¡Gracias! Parroquia Nuestra Señora de Luján - Cáritas recibió tu donación de Lentejas secas en bolsa. Comprobante de entrega: 20/10/2026 10:18 - camión AE123BD</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-dbdd4f18-6d8e-4650-8396-ea21a918f383.html">Ver la donación<span class="solo-lectores">: Donación entregada, <time datetime="2026-10-20T10:18" title="20 de octubre de 2026, 10:18">20 de octubre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones entregadas</span>
+    <time datetime="2026-10-20T10:18" title="20 de octubre de 2026, 10:18">20 de octubre</time>
+  </div>
+  <button class="buzon-accion" type="submit" name="marcar" value="08d0894e-3713-5391-b72c-c10c0465060d"
+          title="Marcar como leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como leída: Donación entregada</span></button>
+  
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación en camino</p>
+    <p>El camión salió a entregar tu donación de Lentejas secas en bolsa. Seguí el recorrido en tiempo real: /seguimiento/eed631ea-4767-45aa-aa47-fa52f423471a</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-dbdd4f18-6d8e-4650-8396-ea21a918f383.html">Ver la donación<span class="solo-lectores">: Donación en camino, <time datetime="2026-10-20T09:00" title="20 de octubre de 2026, 9:00">20 de octubre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M5 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones en camino</span>
+    <time datetime="2026-10-20T09:00" title="20 de octubre de 2026, 9:00">20 de octubre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="8c62b6c9-eb2b-5ad8-a077-64cbb27a9a27"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación en camino</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación asignada</p>
+    <p>Tu donación de Lentejas secas en bolsa fue asignada a Parroquia Nuestra Señora de Luján - Cáritas.</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-dbdd4f18-6d8e-4650-8396-ea21a918f383.html">Ver la donación<span class="solo-lectores">: Donación asignada, <time datetime="2026-10-18T16:00" title="18 de octubre de 2026, 16:00">18 de octubre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  <path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones asignadas</span>
+    <time datetime="2026-10-18T16:00" title="18 de octubre de 2026, 16:00">18 de octubre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="d957acbe-d327-5b54-86f5-64316f05cc0d"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación asignada</span></button>
+</li>
+          
+            <li class="buzon-fila" data-leida="si">
+  
+  <div class="buzon-mensaje">
+    <p class="buzon-titulo"><span class="solo-lectores">Leída: </span>Donación entregada</p>
+    <p>¡Gracias! Escuela Primaria N.º 12 D.E. 11 recibió tu donación de Mochilas escolares con carro. Comprobante de entrega: 08/10/2026 11:00 - camión AF456CG</p>
+    
+    <a class="buzon-vinculo" href="donante-donaciones-detalle--donacion-55fe23ea-160f-45bf-8d83-3f0d7f8ef4ab.html">Ver la donación<span class="solo-lectores">: Donación entregada, <time datetime="2026-10-08T11:00" title="8 de octubre de 2026, 11:00">8 de octubre</time></span></a>
+    
+  </div>
+  <div class="buzon-meta">
+    <svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  <path d="M4 12.5l5 5L20 6.5"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+    <span class="chip"><span class="solo-lectores">Asociada a: </span>Donaciones entregadas</span>
+    <time datetime="2026-10-08T11:00" title="8 de octubre de 2026, 11:00">8 de octubre</time>
+  </div>
+  
+  <button class="buzon-accion" type="submit" name="no-leer" value="0bdc865b-9fc9-5fbc-b515-ae3d752168bb"
+          title="Marcar como no leída"><svg class="buzon-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path d="M3 6h18v12H3zM3 6l9 7 9-7"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg><span
+      class="solo-lectores">Marcar como no leída: Donación entregada</span></button>
+</li>
+          
+        </ol>
+      </section>
+    
+  </form>
+
+  <p class="buzon-total">
+    <span class="buzon-total-largo">Mostrando 1 a 20 de 48 novedades.</span>
+    <span class="buzon-total-corto">1 a 20 de 48</span>
+  </p>
+  <nav class="paginas" aria-label="Páginas de novedades">
+  <ol>
+    <li class="paginas-extremo">
+      
+      <span data-estado="apagado" aria-hidden="true">«</span>
+    </li>
+    <li>
+      
+      <span data-estado="apagado" aria-hidden="true">‹</span>
+    </li>
+    <li class="paginas-numero">
+      
+      <span aria-current="page"><span class="solo-lectores">Página </span>1</span>
+      
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="donante-notificaciones--pagina-2.html"
+         aria-label="Página 2">2</a>
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="donante-notificaciones--pagina-3.html"
+         aria-label="Página 3">3</a>
+    </li>
+    <li class="paginas-lugar">
+      <span aria-hidden="true">1 de 3</span>
+      <span class="solo-lectores">Página 1 de 3</span>
+    </li>
+    <li>
+      <a hx-boost="true" href="donante-notificaciones--pagina-2.html"
+         aria-label="Página siguiente">›</a>
+      
+    </li>
+    <li class="paginas-extremo">
+      <a hx-boost="true" href="donante-notificaciones--pagina-3.html"
+         aria-label="Última página">»</a>
+      
+    </li>
+  </ol>
+</nav>
+  
+</div>
+    
+  </div>
+
+
+
+
+
+
+</main>
+<footer class="raices-pie">
+  <nav aria-label="Sobre DonaTrack">
+    <ul role="list">
+      <li><a href="publico-nosotros.html">Cómo funciona</a></li>
+      <li><a href="publico-para-donantes.html">Cómo donar</a></li>
+      <li><a href="publico-para-entidades.html">Cómo funciona</a></li>
+      <li><a href="publico-legales.html">Términos y privacidad</a></li>
+      <li><a href="publico-contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <small>DonaTrack, UTN-FRBA, Diseño de Sistemas 2026</small>
+</footer>
+
+<div id="avisos" class="avisos" aria-live="polite" x-data="avisos" x-on:click="cerrar"
+     x-on:mouseenter="pausar" x-on:mouseleave="seguir" x-on:focusin="pausar" x-on:focusout="seguir"></div>
+</body>
+</html>

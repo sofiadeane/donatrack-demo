@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donaciones - DonaTrack</title>
+  <link rel="stylesheet" href="css/admin-secciones.css">
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  
+  <link rel="preload" href="fuentes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="htmx-config" content='{"globalViewTransitions": false, "scrollIntoViewOnBoost": false, "defaultFocusScroll": false, "responseHandling": [{"code": "204", "swap": false}, {"code": "[23]..", "swap": true}, {"code": "[45]..", "swap": true, "error": true}]}'>
+  <script src="webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="js/paneles.js" defer></script>
+  <script src="js/interfaz.js" defer></script>
+  
+  <script src="js/deslizador.js" defer></script>
+  <script src="webjars/alpinejs__csp/3.17.5/dist/cdn.min.js"
+          defer></script>
+
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/paginas.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+
+<body class="raices-privado" hx-indicator="#indicador-carga"
+      data-armazon="galpon">
+<p id="indicador-carga" class="cargando" role="status" aria-live="polite" aria-hidden="true">Cargando…</p>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<aside class="demo-cartel" aria-label="Sobre esta demo">
+  <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
+  <nav aria-label="Ver la demo como">
+    <span>Ver como</span>
+    <a href="index.html">Visitante</a>
+    <a href="donante-inicio.html">Donante</a>
+    <a href="entidad-inicio.html">Organización</a>
+    <a href="admin-inicio.html">Administración</a>
+  </nav>
+  <p class="demo-aviso" role="status" hidden></p>
+</aside>
+
+<header class="armazon">
+  <a class="marca" href="publico-portada.html" aria-label="DonaTrack, ir a la portada">
+    <img src="img/logo.svg" alt="" width="18" height="24">
+    <span>Dona<em>Track</em></span>
+  </a>
+  
+  
+  
+  
+    <details class="campanita"
+         hx-trigger="campanita:abrir" hx-target="find .campanita-estado" hx-swap="innerHTML"
+         hx-sync="this:replace" hx-get="admin-notificaciones-recientes.html">
+  <summary class="armazon-avisos"
+           aria-label="Notificaciones, 7 sin leer">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/>
+    </svg>
+    <span class="armazon-avisos-texto">Notificaciones</span>
+    <b class="armazon-avisos-cuenta">7</b>
+  </summary>
+  <div class="campanita-panel" role="group" aria-labelledby="campanita-titulo-admin">
+    <div class="campanita-cabeza">
+      <p class="campanita-titulo" id="campanita-titulo-admin">Notificaciones</p>
+    </div>
+    <p class="campanita-cargando" role="status">Buscando las notificaciones de la administración…</p>
+    <div class="esqueleto campanita-esqueleto" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="campanita-estado" aria-live="polite"></div>
+    <a class="campanita-todas" href="admin-notificaciones.html">Ver todas las notificaciones</a>
+  </div>
+</details>
+  
+  
+  <details class="navegacion-cuenta">
+  <summary class="navegacion-cuenta-foto" aria-label="Cuenta de administracion@demo.donatrack.test">
+    <img src="img/ilustraciones/planta-orejas.svg" alt="" width="48" height="48">
+  </summary>
+  <div class="navegacion-cuenta-menu">
+    <p><b>administracion@demo.donatrack.test</b><small>Administración</small></p>
+    <a href="admin-perfil.html">Mi perfil</a>
+    
+    <a href="admin-administradores.html">Administradores</a>
+    
+    
+    
+    <a href="publico-ingresar.html">Cambiar contraseña</a>
+    <form method="post" action="index.html">
+  <button class="boton" data-tono="secundario" type="submit">Cerrar sesión</button>
+</form>
+  </div>
+</details>
+  
+  <nav id="menu" class="navegacion" data-forma="cajon" aria-label="Secciones">
+    <svg class="iconos" aria-hidden="true" focusable="false"><symbol id="i-bandeja" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v5.5h-17zM3.5 13.5H9c0 1.7 1.3 3 3 3s3-1.3 3-3h5.5"/></symbol><symbol id="i-caja" viewBox="0 0 24 24"><path d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4zM3.5 8L12 12l8.5-4M12 12v9"/></symbol><symbol id="i-cuenta" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol><symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3 19.5c.5-3 2.7-4.7 6-4.7s5.5 1.7 6 4.7M16 5.8a3 3 0 0 1 0 5.6M18 14.9c1.7.7 2.7 2.2 3 4.6"/></symbol><symbol id="i-camion" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol><symbol id="i-podio" viewBox="0 0 24 24"><path d="M3.5 20v-6h5.5v6M9 20V8.5h6V20M15 20v-8.5h5.5V20M2.5 20h19"/></symbol><symbol id="i-puntos" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/></symbol></svg>
+    <ul role="list">
+      <li data-celular="si"><a
+          href="admin-inicio.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+      <li data-celular="si"><a
+          href="admin-donaciones.html" aria-current="page"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-donantes.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+      <li data-celular="no"><a
+          href="admin-entidades.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+      <li data-celular="si"><a
+          href="admin-camiones.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+      <li data-celular="no"><a
+          href="admin-ranking.html"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      <li class="navegacion-mas"><button type="button" popovertarget="menu-completo"><svg
+          class="navegacion-icono" aria-hidden="true" focusable="false"><use href="#i-puntos"></use></svg><span>Más</span><span
+          class="solo-lectores"> secciones</span></button></li>
+    </ul>
+    <div id="menu-completo" class="navegacion-hoja" popover role="dialog"
+         aria-labelledby="menu-completo-titulo">
+      <div class="navegacion-hoja-cabecera">
+        <p class="marca"><img src="img/logo.svg" alt="" width="18"
+           height="24"><span>Dona<em>Track</em></span></p>
+        <p id="menu-completo-titulo" class="solo-lectores">Secciones</p>
+        <button class="boton" data-tono="secundario" type="button" popovertarget="menu-completo"
+                popovertargetaction="hide">Cerrar</button>
+      </div>
+      
+      <ul role="list">
+        <li><a href="admin-inicio.html" autofocus="autofocus"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-bandeja"></use></svg><span>Pendientes</span></a></li>
+        <li><a href="admin-donaciones.html" aria-current="page"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-caja"></use></svg><span>Donaciones</span></a></li>
+        <li><a href="admin-donantes.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-cuenta"></use></svg><span>Donantes</span></a></li>
+        <li><a href="admin-entidades.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-gente"></use></svg><span>Organizaciones</span></a></li>
+        <li><a href="admin-camiones.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-camion"></use></svg><span>Camiones</span></a></li>
+        <li><a href="admin-ranking.html"><svg class="navegacion-icono" aria-hidden="true"
+            focusable="false"><use href="#i-podio"></use></svg><span>Ranking</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
+  
+  <div class="pila" data-espacio="4" data-pantalla="donaciones">
+
+    
+    
+    <div class="racimo" data-alinea="entre arriba">
+      <header class="pila" data-espacio="0">
+        <h1>Donaciones</h1>
+        <p class="texto-chico" data-tono="suave">160 en el depósito · 1 asignada · 2 en camino · 51 entregas confirmadas en diciembre. Al 26 de diciembre de 2026, 18:22.</p>
+      </header>
+      <div class="racimo" data-espacio="1">
+        <a class="boton" data-tamano="chico" href="admin-donaciones-registrar.html">Registrar donación</a>
+      </div>
+    </div>
+    
+
+    
+    
+
+    
+
+    <section class="pila" data-espacio="4" aria-labelledby="lista-titulo">
+      
+      <h2 id="lista-titulo" tabindex="-1">Todas las donaciones</h2>
+      
+      <form class="listado" role="search" method="get" hx-boost="true"
+      action="admin-donaciones.html" aria-label="Buscar y filtrar las donaciones"
+      hx-disinherit="hx-indicator hx-select-oob">
+  
+
+  <div class="campo listado-buscar">
+    <label for="donaciones-buscar">Buscar por lo que se donó</label>
+    <div class="listado-buscar-fila">
+      <input id="donaciones-buscar" name="buscar"
+             type="search" autocomplete="off" maxlength="100" value=""
+             placeholder="Por ejemplo: leche">
+      <button class="boton" data-tono="principal" type="submit">Buscar</button>
+    </div>
+    
+  </div>
+
+  <div class="listado-linea" role="group" aria-label="Filtros">
+    
+  <button class="listado-pastilla" type="button" popovertarget="donaciones-menu-estado">Estado<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="donaciones-menu-estado">
+    <fieldset class="listado-opciones">
+  <legend>Estado</legend>
+  <label class="listado-opcion"><input type="radio" name="estado" value="" checked="checked"><span>Todos los estados</span></label><label class="listado-opcion"><input type="radio" name="estado" value="deposito"><span>En depósito</span></label><label class="listado-opcion"><input type="radio" name="estado" value="asignada"><span>Asignada</span></label><label class="listado-opcion"><input type="radio" name="estado" value="camino"><span>En camino</span></label><label class="listado-opcion"><input type="radio" name="estado" value="entregada"><span>Entregada</span></label><label class="listado-opcion"><input type="radio" name="estado" value="vencida"><span>Vencida</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+  <button class="listado-pastilla" type="button" popovertarget="donaciones-menu-categoria">Categoría<svg class="icono listado-flecha" viewBox="0 0 24 24"
+      aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg></button>
+  <div class="listado-menu" popover id="donaciones-menu-categoria">
+    <fieldset class="listado-opciones">
+  <legend>Categoría</legend>
+  <label class="listado-opcion"><input type="radio" name="categoria" value="" checked="checked"><span>Todas las categorías</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="7dd627e3-a14a-4cbc-b189-9577f261ef65"><span>Alimentos</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="f2ea4a7a-f337-458e-a4e0-30143bdb6e37"><span>Ropa</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="fe195150-77fe-4a9e-b95a-aabca8b272a7"><span>Muebles</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="c08283c4-3e2a-41f6-9e58-abf526dc7539"><span>Higiene</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="ee5deb9d-a5e5-41d6-a36b-047fcb5859d3"><span>Útiles escolares</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="77bd2e52-3e0e-457c-b4f6-af22df7f2248"><span>Juguetes</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="d91c0fe7-7563-4f8b-909c-00a205b0db5e"><span>Blanquería</span></label><label class="listado-opcion"><input type="radio" name="categoria" value="ce5f9e0d-9992-414f-bd6e-2285bef53d4c"><span>Electrodomésticos</span></label>
+  
+</fieldset>
+    <div class="listado-menu-pie">
+      
+      <button class="boton" data-tamano="chico" data-tono="principal" type="submit">Aplicar</button>
+    </div>
+  </div>
+
+
+    <a class="listado-pastilla"
+       href="admin-donaciones--vence-pronto.html"><span>Vence pronto</span></a>
+
+    <button class="listado-pastilla" type="button" popovertarget="donaciones-panel"><svg class="icono"
+        viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle
+        cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Más filtros</button>
+
+    
+  </div>
+
+  <dialog class="listado-panel" popover id="donaciones-panel"
+          aria-labelledby="donaciones-panel-titulo">
+    <div class="listado-panel-cabeza">
+      <span class="listado-manija" aria-hidden="true"></span>
+      <h2 class="listado-panel-titulo" id="donaciones-panel-titulo">Más filtros</h2>
+      <button class="listado-cerrar" type="button" popovertarget="donaciones-panel"
+              popovertargetaction="hide" aria-label="Cerrar"><svg class="icono"
+          viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    
+    <div class="listado-panel-cuerpo">
+      <div class="listado-tarjeta">
+        <details class="listado-seccion" open="open">
+          <summary><span>Registrada</span><span class="listado-valor">Cualquier fecha</span></summary>
+          <fieldset class="listado-fecha">
+            <legend class="solo-lectores">Registrada</legend>
+            <div class="campo">
+              <label for="donaciones-desde">Desde</label>
+              <input id="donaciones-desde" name="desde" type="date" value="">
+            </div>
+            <span class="listado-guion" aria-hidden="true">–</span>
+            <div class="campo">
+              <label for="donaciones-hasta">Hasta</label>
+              <input id="donaciones-hasta" name="hasta" type="date" value="">
+            </div>
+          </fieldset>
+        </details>
+
+        
+
+        
+      </div>
+
+      <div class="listado-tarjeta">
+        <details class="listado-seccion" open="open">
+  <summary><span>Ordenar</span><span class="listado-valor">Registradas más recientes</span></summary>
+  <fieldset class="listado-opciones">
+  <legend class="solo-lectores">Ordenar</legend>
+  <label class="listado-opcion"><input type="radio" name="orden" value="" checked="checked"><span>Registradas más recientes</span></label><label class="listado-opcion"><input type="radio" name="orden" value="antigua"><span>Registradas más antiguas</span></label><label class="listado-opcion"><input type="radio" name="orden" value="vence"><span>Vencen antes</span></label>
+  
+</fieldset>
+</details>
+      </div>
+    </div>
+
+    <div class="listado-panel-pie">
+      
+      <button class="boton" data-tono="secundario" type="button"
+              aria-disabled="true">Limpiar</button>
+      <button class="boton" data-tono="principal" type="submit">Ver resultados</button>
+    </div>
+  </dialog>
+
+  
+</form>
+      
+      
+      
+
+      
+      
+      
+      
+
+      
+      <table class="tabla" data-movil="plegable">
+        <caption class="solo-lectores">Primero, las registradas más recientemente.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Donación</th>
+            <th scope="col">Donó</th>
+            <th scope="col">Registrada</th>
+            <th scope="col">Vence</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="donacion-13252297-3b47-4434-a150-22f85d30cebe">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-13252297-3b47-4434-a150-22f85d30cebe.html">Rompecabezas de 500 piezas · 4 u</a></th>
+            <td data-rotulo="Donó">Sofía Ruiz</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-f94b3d66-74ca-4aab-80d2-a6ab87dca820">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-f94b3d66-74ca-4aab-80d2-a6ab87dca820.html">Shampoo familiar de 930 ml · 12 u</a></th>
+            <td data-rotulo="Donó">Sofía Ruiz</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-1ecc9cc1-9f18-41f4-a505-c3b66c432e30">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-1ecc9cc1-9f18-41f4-a505-c3b66c432e30.html">Shampoo familiar de 930 ml · 10 u</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="en-camino">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  <g><circle class="sello-contorno" cx="11" cy="11" r="8.5"/><path class="sello-medio" d="M11 2.5A8.5 8.5 0 0 0 11 19.5Z"/></g>
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-en-camino" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M8 8V2a6 6 0 1 1-6 6z"/>
+  
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+En camino</span></td>
+          </tr>
+          <tr id="donacion-56d565e9-c582-491b-9441-eb4a7a6643f8">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-56d565e9-c582-491b-9441-eb4a7a6643f8.html">Shampoo familiar de 930 ml · 2 u</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-83af94fc-a239-48cd-ac7f-b7b840479b26">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-83af94fc-a239-48cd-ac7f-b7b840479b26.html">Rompecabezas de 500 piezas · 4 u</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="en-camino">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  <g><circle class="sello-contorno" cx="11" cy="11" r="8.5"/><path class="sello-medio" d="M11 2.5A8.5 8.5 0 0 0 11 19.5Z"/></g>
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-en-camino" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M8 8V2a6 6 0 1 1-6 6z"/>
+  
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+En camino</span></td>
+          </tr>
+          <tr id="donacion-3a7fb580-547b-49dd-8f50-d47c583c3520">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-3a7fb580-547b-49dd-8f50-d47c583c3520.html">Silla escolar de madera · 4 u</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">26 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="asignada">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-asignada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M8 8V2a6 6 0 0 1 6 6z"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Asignada</span></td>
+          </tr>
+          <tr id="donacion-0499e68b-ee4c-4b54-b098-b56774a8e213">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-0499e68b-ee4c-4b54-b098-b56774a8e213.html">Manzana roja de estación · 19 kg</a></th>
+            <td data-rotulo="Donó">Ezequiel Sosa</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">13 de enero, en 18 días</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-e5d1e243-97a1-4cbb-bc42-1b021fa31d78">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-e5d1e243-97a1-4cbb-bc42-1b021fa31d78.html">Velador de pie con pantalla · 5 u</a></th>
+            <td data-rotulo="Donó">Carolina Maidana</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-42047b96-5520-4a15-b8ae-0c216e440a42">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-42047b96-5520-4a15-b8ae-0c216e440a42.html">Frazadas de dos plazas · 20 u</a></th>
+            <td data-rotulo="Donó">Brenda Ríos</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-01ba65d7-d6e7-47ce-b176-9b474ef8e5a0">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-01ba65d7-d6e7-47ce-b176-9b474ef8e5a0.html">Mochilas escolares con carro · 24 u</a></th>
+            <td data-rotulo="Donó">Valeria Ortiz</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-451bf577-d4da-47e3-9892-0f50aa3ed94c">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-451bf577-d4da-47e3-9892-0f50aa3ed94c.html">Lentejas secas en bolsa · 36 kg</a></th>
+            <td data-rotulo="Donó">Lautaro Vega</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">6 de abril, en 101 días</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-fbb153cb-83e1-4493-8f90-84ad29f7d9e7">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-fbb153cb-83e1-4493-8f90-84ad29f7d9e7.html">Velador de pie con pantalla · 6 u</a></th>
+            <td data-rotulo="Donó">Lautaro Vega</td>
+            <td data-rotulo="Registrada">24 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-622ba102-e193-405c-a84e-f1fadb1a4cdc">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-622ba102-e193-405c-a84e-f1fadb1a4cdc.html">Frazadas de dos plazas · 5 u</a></th>
+            <td data-rotulo="Donó">Joaquín Domínguez</td>
+            <td data-rotulo="Registrada">23 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-aca808e3-afbc-4dcb-8017-9e8fee6761f5">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-aca808e3-afbc-4dcb-8017-9e8fee6761f5.html">Mochilas escolares con carro · 19 u</a></th>
+            <td data-rotulo="Donó">Lisandro Heredia</td>
+            <td data-rotulo="Registrada">23 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-95977815-492e-4660-8712-a012b3182ab4">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-95977815-492e-4660-8712-a012b3182ab4.html">Velador de pie con pantalla · 6 u</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">23 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-d6a2f3a9-fcd8-4a72-92c1-e2ecf3b13986">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-d6a2f3a9-fcd8-4a72-92c1-e2ecf3b13986.html">Banana ecuatoriana · 27 kg</a></th>
+            <td data-rotulo="Donó">Lucía Fernández</td>
+            <td data-rotulo="Registrada">23 de diciembre</td>
+            <td data-rotulo="Vence">11 de enero, en 16 días</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-09d172ac-cb21-4241-8446-ad77f36a75ab">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-09d172ac-cb21-4241-8446-ad77f36a75ab.html">Frazadas de dos plazas · 30 u</a></th>
+            <td data-rotulo="Donó">Tobías Trejo</td>
+            <td data-rotulo="Registrada">23 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-97f63c40-49a3-4d55-854c-264b0f57ee2d">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-97f63c40-49a3-4d55-854c-264b0f57ee2d.html">Mochilas escolares con carro · 5 u</a></th>
+            <td data-rotulo="Donó">Sol Luna</td>
+            <td data-rotulo="Registrada">22 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-3a3cb6f6-54aa-47c7-8234-16b7d8f9f424">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-3a3cb6f6-54aa-47c7-8234-16b7d8f9f424.html">Velador de pie con pantalla · 6 u</a></th>
+            <td data-rotulo="Donó">Lucila Ferreyra</td>
+            <td data-rotulo="Registrada">21 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="deposito">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  <circle class="sello-contorno sello-contorno--punteado" cx="11" cy="11" r="8.5"/>
+  
+  
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-caja" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.2 5.2L8 2.2l5.8 3v6.4L8 14.6l-5.8-3zM2.2 5.2L8 8.2l5.8-3M8 8.2v6.4"/>
+  
+  
+  
+</svg>
+</span>
+En depósito</span></td>
+          </tr>
+          <tr id="donacion-ec7afecc-e0a2-4247-a84a-07285c72bc9f">
+            <th scope="row"><a href="admin-donaciones-detalle--donacion-ec7afecc-e0a2-4247-a84a-07285c72bc9f.html">Short deportivo de microfibra · 16 u</a></th>
+            <td data-rotulo="Donó">Lucila Ferreyra</td>
+            <td data-rotulo="Registrada">21 de diciembre</td>
+            <td data-rotulo="Vence">—</td>
+            <td data-rotulo="Estado" data-parte="estado"><span class="estado" data-estado="confirmada">
+<svg class="estado-sello" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+  
+  
+  <g><circle class="sello-tinta" cx="12.5" cy="12.5" r="8.5"/><circle class="sello-hecho" cx="10.5" cy="10.5" r="8.5"/><path class="sello-calado sello-calado--fino" d="M6.5 10.5L9.5 13.5L14.5 8"/></g>
+  
+  
+  
+  
+</svg><span class="sello-signo">
+<svg class="icono" data-forma="signo" data-signo="e-confirmada" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  
+  
+  
+  
+  <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 8.6l3.5 3.6 6.9-7.9"/>
+  
+  
+  
+  
+  
+  
+</svg>
+</span>
+Entregada</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="texto-chico" data-tono="suave">Mostrando 1 a 20 de 378 donaciones.</p>
+      
+        <nav class="paginas" aria-label="Páginas de donaciones">
+  <ol>
+    <li class="paginas-extremo">
+      
+      <span data-estado="apagado" aria-hidden="true">«</span>
+    </li>
+    <li>
+      
+      <span data-estado="apagado" aria-hidden="true">‹</span>
+    </li>
+    <li class="paginas-numero">
+      
+      <span aria-current="page"><span class="solo-lectores">Página </span>1</span>
+      
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donaciones--pagina-2.html"
+         aria-label="Página 2">2</a>
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donaciones--pagina-3.html"
+         aria-label="Página 3">3</a>
+    </li>
+    <li class="paginas-numero paginas-hueco">
+      <span aria-hidden="true">…</span>
+      
+      
+    </li>
+    <li class="paginas-numero">
+      
+      
+      <a hx-boost="true" href="admin-donaciones--pagina-19.html"
+         aria-label="Página 19">19</a>
+    </li>
+    <li class="paginas-lugar">
+      <span aria-hidden="true">1 de 19</span>
+      <span class="solo-lectores">Página 1 de 19</span>
+    </li>
+    <li>
+      <a hx-boost="true" href="admin-donaciones--pagina-2.html"
+         aria-label="Página siguiente">›</a>
+      
+    </li>
+    <li class="paginas-extremo">
+      <a hx-boost="true" href="admin-donaciones--pagina-19.html"
+         aria-label="Última página">»</a>
+      
+    </li>
+  </ol>
+</nav>
+      
+    </section>
+    
+
+    
+    
+  </div>
+
+</main>
+<footer class="raices-pie">
+  <nav aria-label="Sobre DonaTrack">
+    <ul role="list">
+      <li><a href="publico-nosotros.html">Cómo funciona</a></li>
+      <li><a href="publico-para-donantes.html">Cómo donar</a></li>
+      <li><a href="publico-para-entidades.html">Cómo funciona</a></li>
+      <li><a href="publico-legales.html">Términos y privacidad</a></li>
+      <li><a href="publico-contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+  <small>DonaTrack, UTN-FRBA, Diseño de Sistemas 2026</small>
+</footer>
+
+<div id="avisos" class="avisos" aria-live="polite" x-data="avisos" x-on:click="cerrar"
+     x-on:mouseenter="pausar" x-on:mouseleave="seguir" x-on:focusin="pausar" x-on:focusout="seguir"></div>
+</body>
+</html>

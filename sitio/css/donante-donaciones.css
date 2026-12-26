@@ -1,0 +1,6 @@
+/* Donaciones de la empresa y de la persona (arquetipo A05 de la guía, 50-pantallas.html,
+   #donaciones). Las piezas son del catálogo (segmentos, listado, tabla, sello, la raíz de la huerta
+   y el paginador); esta hoja solo dice dónde va cada una: sin colores, fuentes ni filetes. */
+@import url("privado.css");
+/* sellos.css: los pictogramas (.iconos) no ocupan lugar, como en las demás pantallas privadas. */
+@import url("sellos.css");

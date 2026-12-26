@@ -1,0 +1,88 @@
+/* Confirmar recepción, Llegó con un problema y Recepción confirmada de la organización: los
+   arquetipos A12 y A13 de la guía (50-pantallas.html, #confirmar y #confirmada). Las piezas son del
+   catálogo (migas, aviso, banner, campo, opciones, subida, tarjeta, sello, datos, etiqueta de la
+   entrega y la raíz de los 5 pasos de huerta); esta hoja solo dice dónde va cada una y pinta lo que
+   cambia en el dibujo de la puerta, que el catálogo deja a cada pantalla (puerta.svg: entre
+   puerta-fondo y puerta-nudos). Las opciones (.opciones) siguen en formularios.css. */
+@import url("privado.css");
+@import url("formularios.css");
+
+/* --- El acta (A12): la columna del formulario --------------------------------------------------- */
+.confirmar {
+  max-width: var(--medida-formulario);
+}
+
+/* La nota de qué pasa al confirmar: la lámina de tierra, con su relleno. */
+.acta-formulario > .tarjeta {
+  --espacio-relleno: var(--espacio-3);
+}
+
+/* Desde la tableta la envoltura del botón fijo no arma caja (data-fijo de app.css): el botón toma
+   el espacio de la pila del formulario y su ancho, como en las demás pantallas. */
+@media (min-width: 37.5em) {
+  .acta-formulario > [data-fijo] > .boton {
+    align-self: start;
+    margin-block-start: var(--espacio-entre);
+  }
+}
+
+/* Las salidas, enlaces sueltos con su lugar para el dedo. */
+.confirmar .racimo > a:not(.boton) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--medida-toque-minimo);
+}
+
+/* --- Recepción confirmada (A13) ----------------------------------------------------------------- */
+/* La lámina del cierre: su relleno, y el dibujo y los pasos lado a lado cuando entran. */
+main > .pila > .tarjeta {
+  --espacio-relleno: var(--espacio-4);
+}
+
+main > .pila > .tarjeta > .grilla {
+  --medida-grilla: 18rem;
+
+  align-items: center;
+}
+
+/* Lo asentado y la necesidad, y la etiqueta con qué sigue: dos columnas cuando entran. */
+main > .pila > .grilla {
+  --medida-grilla: 24rem;
+
+  align-items: start;
+}
+
+@media (min-width: 37.5em) {
+  main > .pila > .tarjeta {
+    --espacio-relleno: var(--espacio-5);
+  }
+}
+
+/* --- El dibujo de la puerta (D2, D4): la raíz llega al quinto nudo y el árbol da los frutos del
+   mes, con los colores de la guía (08-dibujo.css) en sus tokens de uso. ------------------------- */
+main figure > svg {
+  width: 100%;
+  height: auto;
+}
+
+[data-dibujo="tramo-borde"] {
+  stroke: var(--color-tinta);
+}
+
+[data-dibujo="tramo"] {
+  stroke: var(--color-raiz);
+}
+
+[data-dibujo="nudo"] circle {
+  fill: var(--color-raiz);
+  stroke: var(--color-tinta);
+}
+
+[data-dibujo="nudo"] text {
+  fill: var(--color-tinta);
+}
+
+[data-dibujo="frutos"] {
+  fill: var(--color-fruto);
+  stroke: var(--color-fruto-hondo);
+}

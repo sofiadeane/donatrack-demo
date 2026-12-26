@@ -1,42 +1,55 @@
 # DonaTrack: demo navegable
 
-Las pantallas finales de [DonaTrack](https://github.com/tsorren/DonaTrack-TP-DDS), con datos
-inventados, para recorrerlas sin instalar nada. DonaTrack es un trabajo grupal de Diseño de
-Sistemas de Información (UTN); este repositorio solo arma la demo.
+[DonaTrack](https://github.com/tsorren/DonaTrack-TP-DDS) para recorrer sin instalar nada:
+**<https://sofiadeane.github.io/donatrack-demo/>**. Es un trabajo grupal de Diseño de Sistemas de
+Información (UTN); este repositorio solo arma la demo.
+
+Los datos los inventa el seeder del equipo: seis meses de donaciones, 62 donantes, 12
+organizaciones, camiones, rutas y fotos de las entregas. Ninguna persona es real.
 
 ## Cómo funciona
 
-GitHub Pages solo entrega archivos: no puede correr Java. Por eso:
+GitHub Pages solo entrega archivos: no puede correr los servicios ni las bases. Por eso:
 
-1. Se levanta la aplicación del equipo, sin modificarla, con su perfil `maqueta` (datos de ejemplo).
-2. `exportar.py` la recorre siguiendo los enlaces y guarda cada pantalla como un archivo HTML.
+1. Se levanta DonaTrack completo en una computadora y se cargan los datos del seeder.
+2. `exportar.py` entra con una cuenta de cada rol, sigue los enlaces y guarda cada pantalla como un
+   archivo HTML en `sitio/`. Al final hace un envío de cada tipo (aprobar, publicar, confirmar) y
+   guarda cómo respondió el sistema.
 3. `demo/` agrega el cartel de arriba y resuelve los formularios: elige qué pantalla guardada mostrar.
+4. Cada cambio en `main` publica `sitio/` (`.github/workflows/publicar.yml`).
 
-**Límites.** Nada se guarda: al enviar un formulario se ve la pantalla de "listo", pero los datos
-siguen iguales. Las búsquedas por texto no filtran y los filtros se combinan de a dos; la demo avisa
-cuando pasa. El mapa usa imágenes de OpenFreeMap, así que necesita conexión.
+**Límites.** Es una foto fija del 26 de diciembre de 2026: "hoy" siempre es ese día. Nada se guarda;
+al enviar un formulario se ve la respuesta a un envío de ejemplo, que puede ser sobre otra donación.
+Las búsquedas por texto no filtran, y solo se combinan estado, categoría y tipo, de a dos; la demo
+avisa cuando pasa. El ingreso y el registro (Keycloak) se reemplazan por una pantalla para elegir la
+cuenta. El mapa usa imágenes de OpenFreeMap, así que necesita conexión.
 
-## Armarla en tu computadora
+## Qué versión muestra
 
-Hace falta Java 21, Maven y Python 3.
+`main` del equipo más tres cambios que al 26/12/2026 estaban en revisión:
+[1050](https://github.com/tsorren/DonaTrack-TP-DDS/pull/1050) (pantallas de Conflictos y Destino),
+[1051](https://github.com/tsorren/DonaTrack-TP-DDS/pull/1051) (la asignación no repite propuestas) y
+[1052](https://github.com/tsorren/DonaTrack-TP-DDS/pull/1052) (documentación).
 
-```bash
-git clone https://github.com/tsorren/DonaTrack-TP-DDS equipo
-git -C equipo checkout 7b4a4f25d39a7dc01ccbe1d1446c319f76045824
-mvn -f equipo -pl cliente-liviano -am package -DskipTests -Dspotless.check.skip=true
-java -jar equipo/cliente-liviano/target/cliente-liviano-1.0.jar --spring.profiles.active=maqueta --server.port=8090
-```
+## Volver a armarla
 
-Con la aplicación levantada, en otra terminal:
+Hace falta Docker, Python 3 y unos 8 GB de memoria. `exportar.py` **cambia datos**: usarlo solo con
+una base de prueba recién sembrada.
 
-```bash
-python3 exportar.py
-python3 -m http.server -d sitio 8000
-```
+1. Traer el proyecto del equipo y juntarle los cambios en revisión:
 
-La demo queda en <http://localhost:8000>.
+   ```bash
+   git clone https://github.com/tsorren/DonaTrack-TP-DDS equipo && cd equipo
+   git fetch origin pull/1050/head pull/1051/head pull/1052/head
+   ```
 
-## Publicarla
+   y hacer `git merge` de cada uno que siga sin integrarse.
+2. Seguir la guía del equipo (`docs/testing/demo-seeder.md`) para levantarlo y sembrarlo. En su `.env`,
+   usar `AUTH_ADMIN_EMAIL=administracion@demo.donatrack.test`, porque ese correo se ve en la demo, y
+   `GATEWAY_LIMITE_HABILITADO=false` en el gateway, para que no frene el recorrido.
+3. Exportar, con las mismas claves del `.env`, y mirar el resultado en <http://localhost:8000>:
 
-Cada cambio en `main` la arma y la publica (`.github/workflows/publicar.yml`). Para mostrar una
-versión más nueva del proyecto, se cambia el `ref` de ese archivo.
+   ```bash
+   DEMO_PASSWORD=... AUTH_ADMIN_EMAIL=... AUTH_ADMIN_PASSWORD=... python3 exportar.py
+   python3 -m http.server -d sitio 8000
+   ```
