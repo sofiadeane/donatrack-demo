@@ -16,13 +16,15 @@ GitHub Pages solo entrega archivos: no puede correr los servicios ni las bases. 
    archivo HTML en `sitio/`. Al final hace un envío de cada tipo (aprobar, publicar, confirmar) y
    guarda cómo respondió el sistema.
 3. `demo/` agrega el cartel de arriba y resuelve los formularios: elige qué pantalla guardada mostrar.
+   `demo/permisos.js` cuida que cada cuenta abra solo sus pantallas, como en el sistema: a cualquier
+   otra la manda a la pantalla de ingreso. Es para recorrer la demo como es; los archivos son públicos.
 4. Cada cambio en `main` publica `sitio/` (`.github/workflows/publicar.yml`).
 
 **Límites.** Es una foto fija del 26 de diciembre de 2026: "hoy" siempre es ese día. Nada se guarda;
 al enviar un formulario se ve la respuesta a un envío de ejemplo, que puede ser sobre otra donación.
 Las búsquedas por texto no filtran, y solo se combinan estado, categoría y tipo, de a dos; la demo
-avisa cuando pasa. El ingreso y el registro (Keycloak) se reemplazan por una pantalla para elegir la
-cuenta. El mapa usa imágenes de OpenFreeMap, así que necesita conexión.
+avisa cuando pasa. No se ingresa con usuario y contraseña: la cuenta se elige en "Ver como", arriba de
+todo. El mapa usa imágenes de OpenFreeMap, así que necesita conexión.
 
 ## Qué versión muestra
 

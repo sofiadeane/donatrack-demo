@@ -30,7 +30,7 @@
     const { ruta, filtros } = separar(accion);
     if (!esBusqueda) {
       const respuesta = `${ruta}--enviado-ok.html`;
-      if (ruta === "index") return { archivo: "index.html", aviso: "" }; // cerrar sesión
+      if (ruta === "index") return { archivo: "index.html?como=visitante", aviso: "" }; // cerrar sesión
       if (!window.PAGINAS.has(respuesta)) return { archivo: null, aviso: "Esta acción no está en la demo: necesita el servidor." };
       return { archivo: respuesta, aviso: "Resultado de ejemplo: así responde DonaTrack a este envío. No se guardó nada." };
     }
@@ -85,8 +85,6 @@
     if (archivo) location.assign(archivo);
   });
 
-  // En el cartel, marca con qué rol se está mirando.
-  const area = separar(location.pathname).ruta.split("-")[0];
-  const actual = ["donante", "entidad", "admin"].includes(area) ? area : "index";
-  document.querySelector(`.demo-cartel a[href^="${actual}"]`)?.setAttribute("aria-current", "true");
+  // En el cartel, marca con qué cuenta se está mirando (ver permisos.js).
+  document.querySelector(`.demo-cartel a[href$="?como=${window.cuentaDeLaDemo()}"]`)?.setAttribute("aria-current", "true");
 })();

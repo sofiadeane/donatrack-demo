@@ -24,6 +24,7 @@
           defer></script>
 
   <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/permisos.js"></script>
   <script src="demo/paginas.js" defer></script>
   <script src="demo/demo.js" defer></script>
 </head>
@@ -34,11 +35,12 @@
   <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
   <nav aria-label="Ver la demo como">
     <span>Ver como</span>
-    <a href="index.html">Visitante</a>
-    <a href="donante-inicio.html">Donante</a>
-    <a href="entidad-inicio.html">Organización</a>
-    <a href="admin-inicio.html">Administración</a>
+    <a href="index.html?como=visitante">Visitante</a>
+    <a href="donante-inicio.html?como=donante">Donante</a>
+    <a href="entidad-inicio.html?como=entidad">Organización</a>
+    <a href="admin-inicio.html?como=admin">Administración</a>
   </nav>
+  <p class="demo-pista">Para entrar, elegí acá una cuenta <span aria-hidden="true">↑</span></p>
   <p class="demo-aviso" role="status" hidden></p>
 </aside>
 
@@ -88,15 +90,26 @@
   
 </header>
 <main id="contenido" tabindex="-1" hx-target="#contenido" hx-select="#contenido" hx-swap="outerHTML show:none">
-<div class="demo-ingresar">
-  <h1>Elegí con qué cuenta mirar</h1>
-  <p>En DonaTrack acá se ingresa, se crea una cuenta o se cambia la contraseña. Eso necesita un
-    servidor, así que en la demo entrás directo:</p>
-  <ul role="list">
-    <li><a href="donante-inicio.html">Lucía Fernández</a><span>Donante, con seis meses de donaciones</span></li>
-    <li><a href="entidad-inicio.html">Comedor Los Pibes de Barracas</a><span>Organización que recibe donaciones</span></li>
-    <li><a href="admin-inicio.html">Administración</a><span>Asigna las donaciones y organiza las entregas</span></li>
-  </ul>
+<div class="demo-ingresar pila" data-espacio="4">
+  <div class="pila" data-espacio="1">
+    <h1>Ingresar</h1>
+    <p id="demo-ingresar-pista">En la demo no se entra con usuario y contraseña. Para ver las pantallas
+      internas, elegí <strong>Donante</strong>, <strong>Organización</strong> o
+      <strong>Administración</strong> en el menú <strong>Ver como</strong>, arriba de todo.</p>
+  </div>
+  <form class="pila" data-espacio="4" aria-describedby="demo-ingresar-pista">
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" type="text" autocomplete="off" disabled>
+    </div>
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="off" disabled>
+    </div>
+    <div class="racimo">
+      <button class="boton" data-tono="principal" type="submit" disabled>Ingresar</button>
+    </div>
+  </form>
 </div>
 </main>
 <footer class="raices-pie">
