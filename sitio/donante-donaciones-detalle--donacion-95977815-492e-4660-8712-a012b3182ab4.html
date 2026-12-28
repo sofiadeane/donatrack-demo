@@ -23,6 +23,7 @@
           defer></script>
 
   <link rel="stylesheet" href="demo/demo.css">
+  <script src="demo/permisos.js"></script>
   <script src="demo/paginas.js" defer></script>
   <script src="demo/demo.js" defer></script>
 </head>
@@ -34,11 +35,12 @@
   <p><strong>Demo con datos inventados.</strong> Nada de lo que hagas se guarda.</p>
   <nav aria-label="Ver la demo como">
     <span>Ver como</span>
-    <a href="index.html">Visitante</a>
-    <a href="donante-inicio.html">Donante</a>
-    <a href="entidad-inicio.html">Organización</a>
-    <a href="admin-inicio.html">Administración</a>
+    <a href="index.html?como=visitante">Visitante</a>
+    <a href="donante-inicio.html?como=donante">Donante</a>
+    <a href="entidad-inicio.html?como=entidad">Organización</a>
+    <a href="admin-inicio.html?como=admin">Administración</a>
   </nav>
+  <p class="demo-pista">Para entrar, elegí acá una cuenta <span aria-hidden="true">↑</span></p>
   <p class="demo-aviso" role="status" hidden></p>
 </aside>
 

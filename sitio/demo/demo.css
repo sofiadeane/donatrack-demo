@@ -51,29 +51,31 @@
   padding: 0.25rem 0;
 }
 
-/* La pantalla que reemplaza al ingreso (demo/ingresar.html). */
+/* La pantalla que reemplaza al ingreso (demo/ingresar.html). Mientras se ve, el cartel resalta
+   "Ver como" y muestra la pista: es la única forma de entrar. */
 .demo-ingresar {
-  max-width: 40rem;
+  max-width: var(--medida-formulario);
   margin: 0 auto;
-  padding: 3rem 1.25rem;
 }
 
-.demo-ingresar ul {
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.demo-ingresar li {
-  display: grid;
-  gap: 0.25rem;
-  padding: 1rem 0;
-  border-top: 1px solid currentColor;
-}
-
-.demo-ingresar li a {
-  font-size: 1.25rem;
+.demo-cartel .demo-pista {
+  display: none;
+  flex-basis: 100%;
+  padding-block: 0.5rem;
   font-weight: 700;
+  text-align: end;
+}
+
+body:has(.demo-ingresar) .demo-pista {
+  display: block;
+  color: #ffd45c;
+}
+
+body:has(.demo-ingresar) .demo-cartel nav {
+  margin-top: 0.5rem;
+  padding: 0 0.6rem;
+  outline: 2px solid #ffd45c;
+  border-radius: 0.5rem;
 }
 
 /* El menú de Administración está fijo a la pantalla y, con el cartel arriba, taparía la marca:

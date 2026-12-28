@@ -393,6 +393,7 @@ def adaptar(texto, pantallas, cartel, fotos):
 
     texto = ENLACE.sub(relativo, texto)
     texto = texto.replace("</head>", '  <link rel="stylesheet" href="demo/demo.css">\n'
+                          '  <script src="demo/permisos.js"></script>\n'
                           '  <script src="demo/paginas.js" defer></script>\n'
                           '  <script src="demo/demo.js" defer></script>\n</head>', 1)
     return re.sub(r'(<a class="saltar".*?</a>)', lambda m: m.group(1) + "\n" + cartel, texto, count=1)
